@@ -1,0 +1,6 @@
+build/
+*.class
+*.circ.bak
+*.circ~
+.DS_Store
+Thumbs.db
