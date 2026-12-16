@@ -6,11 +6,17 @@ An academic digital voting terminal implemented as real Logisim hardware.
 
 Phase 1 implements voting, duplicate rejection, poll closure, reset and basic status outputs. The saved circuit is tested using **Logisim-evolution 3.7.2's actual propagation engine**, after reloading it from disk. GUI demonstration remains a manual check; no GUI simulation pass is claimed.
 
-The project targets **3.7.2**, approved by the owner in place of the brief's 5.0.0 requirement. Java 17 and a JDK are used for generation and automated verification. Python is not required. This repository is local; no GitHub remote or push has been configured.
+The project targets **3.7.2**, approved by the owner in place of the brief's 5.0.0 requirement. Java 17 and a JDK are used for generation and automated verification. Python is not required. The repository is hosted at [saifmht19/verivote-digital-voting-terminal](https://github.com/saifmht19/verivote-digital-voting-terminal).
 
 ## Open and demonstrate
 
 Open `circuits/phase1/verivote.circ` in Logisim-evolution 3.7.2 and select `main`. Use the poke tool on the input pins near the top. See [the demonstration](docs/demo.md) for the exact sequence.
+
+Alternatively, launch it from PowerShell:
+
+```powershell
+./scripts/open.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
+```
 
 - `ID`: 4 bits. IDs 0–7 are registered; 8–15 are unregistered.
 - `CANDIDATE`: 00 = A, 01 = B, 10 = C. 11 is rejected.
