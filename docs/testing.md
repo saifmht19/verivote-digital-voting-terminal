@@ -1,6 +1,32 @@
-# Phase 1 verification evidence
+# Verification evidence
 
 Date: 2026-12-16. Runtime: OpenJDK 17.0.19; Logisim-evolution 3.7.2.
+
+## Phase 2
+
+Command:
+
+```powershell
+./scripts/verify-phase2.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
+```
+
+Result: **PASS: 298 Phase 2 assertions against reloaded Logisim-evolution 3.7.2 circuits.** The test loads the saved Phase 2 file, checks all six modules for bus-width incompatibilities, then drives the top-level pins through the Logisim propagation engine.
+
+| Case | Result |
+| --- | --- |
+| All six subcircuits are present and width-compatible | Passed |
+| Reset and IDLE self-loop | Passed |
+| Registered voter accepted; matching flag and counter set | Passed |
+| Duplicate and unregistered voters rejected | Passed |
+| Invalid candidate rejected without consuming voter eligibility | Passed |
+| Candidate A, B and C counters remain independent | Passed |
+| Held SUBMIT cannot create another vote | Passed |
+| Displays show 0, 1 and 8 correctly | Passed |
+| All registered and unregistered IDs; duplicate sweep | Passed |
+| Closure locks the terminal and records one event | Passed |
+| Reset clears FSM, counters, flags and audit history | Passed |
+
+## Phase 1
 
 Command:
 

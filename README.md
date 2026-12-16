@@ -4,13 +4,13 @@ An academic digital voting terminal implemented as real Logisim hardware.
 
 ## Current milestone
 
-Phase 1 implements voting, duplicate rejection, poll closure, reset and basic status outputs. The saved circuit is tested using **Logisim-evolution 3.7.2's actual propagation engine**, after reloading it from disk. GUI demonstration remains a manual check; no GUI simulation pass is claimed.
+Phase 2 implements a modular voting terminal with a registered-voter ROM, voted-flag register, three candidate counters, a seven-state Moore FSM, seven-segment displays and a four-entry event log. Both saved milestones are tested using **Logisim-evolution 3.7.2's actual propagation engine**, after reloading them from disk. Phase 2 passes 298 assertions; Phase 1 passes 113. Manual GUI demonstration remains pending; no GUI simulation pass is claimed.
 
 The project targets **3.7.2**, approved by the owner in place of the brief's 5.0.0 requirement. Java 17 and a JDK are used for generation and automated verification. Python is not required. The repository is hosted at [saifmht19/verivote-digital-voting-terminal](https://github.com/saifmht19/verivote-digital-voting-terminal).
 
 ## Open and demonstrate
 
-Open `circuits/phase1/verivote.circ` in Logisim-evolution 3.7.2 and select `main`. Use the poke tool on the input pins near the top. See [the demonstration](docs/demo.md) for the exact sequence.
+Open `circuits/phase2/verivote.circ` in Logisim-evolution 3.7.2 and select `main`. See [the Phase 2 demonstration](docs/demo-phase2.md) for the input sequence and expected outputs. The Phase 1 circuit and sequence remain available in `circuits/phase1/` and [docs/demo.md](docs/demo.md).
 
 Alternatively, launch it from PowerShell:
 
@@ -24,9 +24,9 @@ Alternatively, launch it from PowerShell:
 - `SUBMIT`: raise before a clock pulse to request a vote. Lower it and pulse once before the next request.
 - `CLOSE`: immediately blocks acceptance; one clock pulse latches closure until reset.
 - `RESET`: active-high administrative reset. Clear it before voting.
-- Outputs: three 8-bit counts, 16 voted flags, READY, VALID, INVALID and LOCKED.
+- Outputs: three 8-bit counts, 16 voted flags, FSM_STATE, READY/VALID/INVALID/LOCKED, four 2-bit audit entries and seven segment signals for each candidate.
 
-VALID and INVALID retain the result of the last processed request. READY means the poll is open, not that the selected voter is eligible. Reset before the first demonstration.
+In Phase 2, VALID, INVALID and ACCEPT are one-state Moore outputs. READY is high only while the FSM is idle and CLOSE is low. Reset before the first demonstration.
 
 ## Reproduce
 
@@ -34,18 +34,20 @@ From PowerShell with Java/Javac on PATH:
 
 ```powershell
 ./scripts/verify.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
+./scripts/verify-phase2.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
+./scripts/generate-phase2.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
+./scripts/verify-phase2.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ./scripts/generate.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ./scripts/verify.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ```
 
-Verification tests the saved deliverable without regenerating it. Generation uses Logisim's own component factories and file serializer, avoiding invented component attributes or port positions. Build artifacts are ignored by Git.
+Verification tests the saved deliverable without regenerating it. Generation uses Logisim's own component factories and file serializer, avoiding invented component attributes or port positions. Build artifacts are ignored by Git. See [verification evidence](docs/testing.md) and [Phase 2 architecture](docs/architecture-phase2.md).
 
 ## Files
 
-- `circuits/phase1/verivote.circ`: working hardware circuit.
-- `src/generator/Build.java`: reproducible hardware generator.
-- `tests/Verify.java`: real circuit integration tests.
+- `circuits/phase2/verivote.circ`: current modular hardware circuit.
+- `circuits/phase1/verivote.circ`: Phase 1 circuit.
+- `src/generator/Build.java`, `src/generator/BuildPhase2.java`: reproducible hardware generators.
+- `tests/Verify.java`, `tests/VerifyPhase2.java`: real circuit integration tests.
 - `scripts/`: generation and test commands.
 - `docs/`: architecture, demo, test evidence and limitations.
-
-Phase 2 is not started. It will introduce the requested modular subcircuits, a seven-state Moore FSM, registered-voter ROM, consolidated voted-flag register and seven-segment displays. It requires explicit approval.
