@@ -59,4 +59,3 @@ public class Verify {
     }catch(Throwable e){e.printStackTrace();System.exit(1);}
   }
 }
-
