@@ -63,6 +63,9 @@ public class Build {
       for(var tool:lib.getTools()) if(tool instanceof AddTool a) factories.put(a.getName(),a.getFactory());
       if(file.getLibrary(lib.getName())==null)file.addLibrary(lib);
     }
+    // Logisim's new-file template is intentionally bare; include the poke tool
+    // so input pins can be exercised immediately after opening the circuit.
+    file.getOptions().getToolbarData().addTool(loader.getBuiltin().getLibrary("Base").getTool("Poke Tool"));
     pin("ID",4,false);pin("CANDIDATE",2,false);
     for(String s:new String[]{"CLK","RESET","SUBMIT","CLOSE"})pin(s,1,false);
     for(String s:new String[]{"READY","VALID","INVALID","LOCKED"})pin(s,1,true);

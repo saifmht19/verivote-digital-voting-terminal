@@ -26,7 +26,9 @@
     <a name="simrand" val="0"/>
   </options>
   <mappings/>
-  <toolbar/>
+  <toolbar>
+    <tool lib="0" name="Poke Tool"/>
+  </toolbar>
   <circuit name="main">
     <a name="appearance" val="logisim_evolution"/>
     <a name="circuit" val="main"/>
