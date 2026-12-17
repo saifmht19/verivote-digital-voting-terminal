@@ -4,7 +4,7 @@
 
 - Added `voter_auth`, `vote_counter`, `control_fsm`, `display_driver`, `audit_log` and `main` circuits.
 - Added a seven-state Moore FSM, registered-voter ROM, voted flags, three candidate counters, seven-segment displays and a four-entry event log.
-- Added Phase 2 generation and integration verification scripts; the saved circuit passes 298 assertions in Logisim-evolution 3.7.2.
+- Added Phase 2 generation and integration verification scripts; the saved circuit passes 354 assertions in Logisim-evolution 3.7.2.
 - Updated project documentation to describe both milestones. Manual GUI acceptance remains pending.
 
 ## Repository publishing

@@ -13,7 +13,7 @@ Phase 2 expands the Phase 1 circuit into six Logisim subcircuits. `main` connect
 
 ## Request and state timing
 
-Raise SUBMIT while the machine is in IDLE. The request detector samples ID and candidate, then the FSM checks registration, the voted flag and the candidate code in CHECK. VALID and INVALID are Moore outputs, so they are high only in their corresponding state. ACCEPT is high in VOTE for one clock interval; that signal enables exactly one counter, sets the matching voted flag and records an accepted event. An invalid request records a rejection without consuming the voter's flag. Lower SUBMIT and clock once before the next request.
+Raise SUBMIT while the machine is in IDLE. Requests while busy or reset are ignored. The request detector samples ID and candidate, then the FSM checks registration, the voted flag and the candidate code in CHECK. VALID and INVALID are Moore outputs, so they are high only in their corresponding state. ACCEPT is high in VOTE for one clock interval; that signal enables exactly one counter, sets the matching voted flag and records an accepted event. An invalid request records a rejection without consuming the voter's flag. Lower SUBMIT and clock once before the next request.
 
 CLOSE suppresses READY and acceptance immediately. A clock edge while CLOSE is high enters LOCKED. LOCKED persists until reset. Reset clears the FSM, counters, voted flags and audit history.
 

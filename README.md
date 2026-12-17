@@ -4,7 +4,7 @@ An academic digital voting terminal implemented as real Logisim hardware.
 
 ## Current milestone
 
-Phase 2 implements a modular voting terminal with a registered-voter ROM, voted-flag register, three candidate counters, a seven-state Moore FSM, seven-segment displays and a four-entry event log. Both saved milestones are tested using **Logisim-evolution 3.7.2's actual propagation engine**, after reloading them from disk. Phase 2 passes 298 assertions; Phase 1 passes 113. Manual GUI demonstration remains pending; no GUI simulation pass is claimed.
+Phase 2 implements a modular voting terminal with a registered-voter ROM, voted-flag register, three candidate counters, a seven-state Moore FSM, seven-segment displays and a four-entry event log. Both saved milestones are tested using **Logisim-evolution 3.7.2's actual propagation engine**, after reloading them from disk. Phase 2 passes 354 assertions; Phase 1 passes 113. Manual GUI demonstration remains pending; no GUI simulation pass is claimed.
 
 The project targets **3.7.2**, approved by the owner in place of the brief's 5.0.0 requirement. Java 17 and a JDK are used for generation and automated verification. Python is not required. The repository is hosted at [saifmht19/verivote-digital-voting-terminal](https://github.com/saifmht19/verivote-digital-voting-terminal).
 
@@ -12,7 +12,7 @@ The project targets **3.7.2**, approved by the owner in place of the brief's 5.0
 
 Open `circuits/phase2/verivote.circ` in Logisim-evolution 3.7.2 and select `main`. See [the Phase 2 demonstration](docs/demo-phase2.md) for the input sequence and expected outputs. The Phase 1 circuit and sequence remain available in `circuits/phase1/` and [docs/demo.md](docs/demo.md).
 
-Alternatively, launch it from PowerShell:
+The launcher defaults to Phase 2; add `-Phase 1` to open the earlier milestone. Launch it from PowerShell:
 
 ```powershell
 ./scripts/open.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'

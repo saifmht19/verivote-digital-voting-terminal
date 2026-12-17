@@ -10,7 +10,7 @@ Command:
 ./scripts/verify-phase2.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ```
 
-Result: **PASS: 298 Phase 2 assertions against reloaded Logisim-evolution 3.7.2 circuits.** The test loads the saved Phase 2 file, checks all six modules for bus-width incompatibilities, then drives the top-level pins through the Logisim propagation engine.
+Result: **PASS: 354 Phase 2 assertions against reloaded Logisim-evolution 3.7.2 circuits.** The test loads the saved Phase 2 file, checks all six modules for bus-width incompatibilities, then drives the top-level pins through the Logisim propagation engine.
 
 | Case | Result |
 | --- | --- |
@@ -25,6 +25,8 @@ Result: **PASS: 298 Phase 2 assertions against reloaded Logisim-evolution 3.7.2 
 | All registered and unregistered IDs; duplicate sweep | Passed |
 | Closure locks the terminal and records one event | Passed |
 | Reset clears FSM, counters, flags and audit history | Passed |
+
+Additional review on 2026-12-17 added regression coverage for closure from states 0–5, simultaneous CLOSE/SUBMIT, and a second submission during VALID. Closure previously produced state 7; it now enters LOCKED. Busy requests no longer overwrite sampled inputs.
 
 ## Phase 1
 

@@ -295,7 +295,9 @@ public final class BuildPhase2 {
     b.gate("AND Gate", "CHECK_REJECT", 1, "S_1", "CHECK_FAIL");
     b.gate("AND Gate", "CHECK_ACCEPT", 1, "S_1", "CHECK_GO");
     b.gate("OR Gate", "LOCKED_NEXT", 1, "CLOSE", "S_6");
-    b.gate("OR Gate", "NEXT_BIT0", 1, "IDLE_REQUEST", "CHECK_REJECT", "S_2");
+    b.gate("OR Gate", "NORMAL_BIT0", 1, "IDLE_REQUEST", "CHECK_REJECT", "S_2");
+    b.gate("NOT Gate", "NOT_LOCKING", 1, "LOCKED_NEXT");
+    b.gate("AND Gate", "NEXT_BIT0", 1, "NORMAL_BIT0", "NOT_LOCKING");
     b.gate("OR Gate", "NEXT_BIT1", 1, "CHECK_ACCEPT", "S_2", "LOCKED_NEXT");
     b.gate("OR Gate", "NEXT_BIT2", 1, "CHECK_REJECT", "S_3", "LOCKED_NEXT");
     b.gate("AND Gate", "READY", 1, "S_0", "NOT_CLOSE");
@@ -371,7 +373,7 @@ public final class BuildPhase2 {
     b.constant("ZERO", 1, 0, 460, 1880);
     b.register("HELD", "SUBMIT", "ONE", 1);
     b.gate("NOT Gate", "NOT_HELD", 1, "HELD");
-    b.gate("AND Gate", "REQUEST", 1, "SUBMIT", "NOT_HELD");
+    b.gate("AND Gate", "REQUEST", 1, "SUBMIT", "NOT_HELD", "READY", "NOT_RESET");
     b.register("ID_HOLD", "ID", "REQUEST", 4);
     b.register("CANDIDATE_HOLD", "CANDIDATE", "REQUEST", 2);
     b.constant("CHOICE_A", 2, 0, 460, 2120);

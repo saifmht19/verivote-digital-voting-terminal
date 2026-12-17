@@ -11,7 +11,7 @@ Open `circuits/phase2/verivote.circ` in Logisim-evolution 3.7.2 and select `main
 
 ## Reject a duplicate and an unregistered ID
 
-1. Submit ID 0000 again, with any valid candidate. Pulse once to enter CHECK and once more to enter INVALID. The counts and voted flags remain unchanged, and `AUDIT_0` becomes 10.
+1. Submit ID 0000 again, with any valid candidate. Pulse once to enter CHECK and once more to enter INVALID. The counts and voted flags remain unchanged, and the next clock edge records 10 in `AUDIT_0`.
 2. Lower SUBMIT and pulse to rearm and return to IDLE. Submit ID 1000 (decimal 8), pulsing once for CHECK and again for INVALID. It is unregistered and must also be rejected without changing any count or flag.
 
 ## Verify other counters, closure and reset
@@ -20,4 +20,4 @@ Open `circuits/phase2/verivote.circ` in Logisim-evolution 3.7.2 and select `main
 2. Set CLOSE=1 and pulse CLK. LOCKED becomes 1 and READY becomes 0. Pulse CLK once more to record the closure event; `AUDIT_0` then becomes 11. Lower CLOSE; the machine remains locked and submissions do not change counts.
 3. Assert RESET and pulse CLK. FSM_STATE, counters, voted flags and all four audit entries clear; after RESET is lowered, the poll is open again.
 
-The saved circuit passes automated engine checks for all 16 IDs, duplicate rejection, invalid candidate rejection, counter selection, display digits 0–8, audit ordering, closure and reset. Manual GUI acceptance remains pending.
+The saved circuit passes automated engine checks for all 16 IDs, duplicate rejection, invalid candidate rejection, counter selection, display digits 0, 1 and 8, audit ordering, closure and reset. Manual GUI acceptance remains pending.

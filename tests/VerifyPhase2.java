@@ -197,6 +197,23 @@ public final class VerifyPhase2 {
       expect("VOTED_FLAGS", 0);
       expect("AUDIT_0", 0);
       expect("LOCKED", 0);
+      for (int target = 0; target <= 5; target++) {
+        reset(); set("ID", target == 5 ? 8 : 0); set("CANDIDATE", 0);
+        if (target != 0) {
+          set("SUBMIT", 1); clock();
+          int steps = target == 5 ? 1 : target - 1;
+          for (int step = 0; step < steps; step++) clock();
+        }
+        expect("FSM_STATE", target);
+        int before = get("COUNT_A");
+        set("SUBMIT", 1); set("CLOSE", 1); clock();
+        expect("FSM_STATE", 6); expect("LOCKED", 1); expect("COUNT_A", before);
+        set("CLOSE", 0); clock(); clock(); expect("FSM_STATE", 6);
+      }
+      reset(); set("ID", 0); set("CANDIDATE", 0); set("SUBMIT", 1); clock();
+      set("SUBMIT", 0); clock(); expect("FSM_STATE", 2);
+      set("ID", 8); set("CANDIDATE", 1); set("SUBMIT", 1); clock();
+      clock(); clock(); expectCounts(1, 0, 0); expect("VOTED_FLAGS", 1);
       System.out.println("PASS: " + checks + " Phase 2 assertions against reloaded Logisim-evolution 3.7.2 circuits.");
       System.exit(0);
     } catch (Throwable e) {
