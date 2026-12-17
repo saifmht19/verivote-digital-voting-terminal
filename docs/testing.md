@@ -108,3 +108,7 @@ See `screenshots/` for saved views of the working circuit and `docs/demo-phase3.
 ## Final panel revision
 The final circuit now has a separate terminal_core subcircuit. It is verified independently using VerifyPhase3 against circuits/final/verivote.circ; byte identity with the historical Phase 3 file is no longer required.
 
+
+## Automatic panel controls
+All suites passed after adding panel_controls: Phase 1 113, Phase 2 354, Phase 2 regression 354, Phase 3 2580, final 2600. New final-only checks step the real Clock component, set the Button instance's pressed/released state, verify manual isolation, one count for a held press, and a second accepted vote after release. This is engine verification, not a completed GUI click demonstration.
+

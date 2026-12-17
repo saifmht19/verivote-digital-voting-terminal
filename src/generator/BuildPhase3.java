@@ -525,38 +525,84 @@ public final class BuildPhase3 {
     return c;
   }
 
-  private static void buildPanel(Circuit core) {
-    core.setName("terminal_core");
-    Circuit panel = addCircuit("main");
-    FILE.setMainCircuit(panel);
-    Builder b = new Builder(panel);
-    b.at("Text",60,40,"text","VERIVOTE | DIGITAL VOTING TERMINAL","font","SansSerif bold 24");
-    b.at("Text",60,90,"text","IDs 0-7 registered | Candidate A: 00  B: 01  C: 10","font","SansSerif plain 16");
-    b.at("Text",60,130,"text","RESET, select voter, raise SUBMIT, pulse CLK five times. Lower SUBMIT and pulse once to rearm.","font","SansSerif plain 14");
-    Map<String,String> ports = new HashMap<>();
-    for(Component p:core.getNonWires()) if(p.getFactory().getName().equals("Pin")) {
-      String name=p.getAttributeSet().getValue(StdAttr.LABEL); ports.put(name,name);
-    }
-    String[] inputs={"ID","CANDIDATE","CLK","SUBMIT","CLOSE","RESET"};
-    b.at("Text",60,200,"text","VOTER CONTROLS","font","SansSerif bold 18");
-    for(int i=0;i<6;i++) b.pin(inputs[i],i==0?4:i==1?2:1,false,180,260+i*60);
-    b.at("Text",430,200,"text","LIVE TOTALS","font","SansSerif bold 18");
-    for(int i=0;i<3;i++) b.pin("COUNT_"+(char)('A'+i),8,true,650,260+i*80);
-    b.pin("FSM_STATE",3,true,650,510);
-    b.pin("VOTED_FLAGS",16,true,650,570);
-    b.at("Text",900,200,"text","STATUS","font","SansSerif bold 18");
-    String[] status={"READY","VALID","INVALID","ACCEPT","LOCKED","TAMPER"};
-    for(int i=0;i<6;i++) {b.pin(status[i],1,true,1050,260+i*60); b.led(status[i]+"_LED",status[i],1270,260+i*60);}
-    b.at("Text",60,660,"text","AUDIT HISTORY | 0 = newest","font","SansSerif bold 18");
-    b.at("Text",60,700,"text","Event: 01 accepted / 10 rejected / 11 closed. Reason: 01 unregistered / 10 duplicate / 11 bad candidate.","font","SansSerif plain 14");
-    for(int i=0;i<4;i++) {b.pin("AUDIT_"+i,2,true,220,760+i*60); b.pin("AUDIT_CAND_"+i,2,true,560,760+i*60); b.pin("AUDIT_REASON_"+i,2,true,900,760+i*60);}
-    b.at("Text",60,1020,"text","DISPLAY SERVICE SIGNALS","font","SansSerif bold 18");
-    for(int c=0;c<3;c++) for(int bit=0;bit<7;bit++) b.pin("SEG_"+(char)('A'+c)+"_"+bit,1,true,220+c*340,1080+bit*40);
-    b.at("Text",1120,660,"text","SYSTEM CORE","font","SansSerif bold 18");
-    b.addSubcircuit(core,1350,850,ports);
-    b.save();
+  private static Circuit buildPanelControls() {
+    Circuit c=addCircuit("panel_controls"); Builder b=new Builder(c);
+    String[] names={"AUTO_MODE","AUTO_CLOCK","MANUAL_CLOCK","SUBMIT_TEST","SUBMIT_BUTTON"};
+    for(int i=0;i<names.length;i++) b.input(names[i],1,i);
+    b.output("CLOCK_OUT",1,0); b.output("SUBMIT_OUT",1,1);
+    b.gate("NOT Gate","MANUAL_MODE",1,"AUTO_MODE");
+    b.gate("AND Gate","AUTO_SELECTED",1,"AUTO_MODE","AUTO_CLOCK");
+    b.gate("AND Gate","MANUAL_SELECTED",1,"MANUAL_MODE","MANUAL_CLOCK");
+    b.gate("OR Gate","CLOCK_OUT",1,"AUTO_SELECTED","MANUAL_SELECTED");
+    b.gate("OR Gate","SUBMIT_OUT",1,"SUBMIT_TEST","SUBMIT_BUTTON");
+    b.save(); return c;
   }
 
+  private static void buildPanel(Circuit core) {
+    core.setName("terminal_core");
+    Circuit panel=addCircuit("main"); FILE.setMainCircuit(panel);
+    Builder b=new Builder(panel);
+    b.at("Text",60,40,"text","VERIVOTE","font","SansSerif bold 28");
+    b.at("Text",60,85,"text","DIGITAL VOTING TERMINAL  /  OPERATOR PANEL","font","SansSerif plain 14");
+    b.at("Text",60,130,"text","AUTO: enable ticks at 8 Hz, select voter, hold Submit until READY goes off, then release.","font","SansSerif plain 14");
+    String[] inputs={"ID","CANDIDATE","CLK","SUBMIT","CLOSE","RESET"};
+    String[] captions={"Voter ID (0-7)","Candidate (A=00 B=01 C=10)","Manual clock (0 > 1 > 0)","Submit (hold until accepted)","Close poll","Administrative reset"};
+    b.at("Text",60,200,"text","VOTER CONTROLS","font","SansSerif bold 18");
+    for(int i=0;i<6;i++) {
+      b.at("Text",60,255+i*55,"text",captions[i],"font","SansSerif plain 14");
+      if(i==3) {Component button=b.at("Button",350,260+i*55,"label","CAST"); b.net(button,0,"SUBMIT_BUTTON");}
+      else b.pin(inputs[i],i==0?4:i==1?2:1,false,350,260+i*55);
+    }
+    b.at("Text",530,500,"text","Mode: 0 manual / 1 automatic","font","SansSerif plain 14");
+    b.pin("AUTO_MODE",1,false,850,500);
+    b.at("Text",530,550,"text","Automatic clock","font","SansSerif plain 14");
+    Component oscillator=b.at("Clock",850,550,"highDuration","1","lowDuration","1");
+    b.net(oscillator,0,"AUTO_CLOCK");
+    b.at("Text",530,590,"text","Manual submit toggle (keep 0 in AUTO)","font","SansSerif plain 14");
+    b.pin("SUBMIT",1,false,900,590);
+    b.at("Text",530,200,"text","CANDIDATE TOTALS","font","SansSerif bold 18");
+    for(int i=0;i<3;i++) {
+      b.at("Text",530,255+i*90,"text","Candidate "+(char)('A'+i),"font","SansSerif bold 18");
+      Component p=b.pin("COUNT_"+(char)('A'+i),8,true,780,260+i*90);
+      set(p.getAttributeSet(),"radix","10unsigned");
+    }
+    b.at("Text",990,200,"text","SYSTEM STATUS","font","SansSerif bold 18");
+    String[] status={"READY","VALID","INVALID","ACCEPT","LOCKED","TAMPER"};
+    for(int i=0;i<6;i++) {
+      b.at("Text",990,255+i*55,"text",status[i],"font","SansSerif plain 14");
+      b.led("",status[i],1220,260+i*55);
+      b.pin(status[i],1,true,300+i*170,1300);
+    }
+    b.at("Text",60,620,"text","RECENT ACTIVITY","font","SansSerif bold 18");
+    b.at("Text",60,660,"text","Newest first. Event: 01 accepted / 10 rejected / 11 closed","font","SansSerif plain 14");
+    b.at("Text",60,695,"text","Reason: 01 unregistered / 10 already voted / 11 invalid candidate","font","SansSerif plain 14");
+    b.at("Text",60,750,"text","ENTRY","font","SansSerif bold 14");
+    b.at("Text",340,750,"text","EVENT","font","SansSerif bold 14");
+    b.at("Text",680,750,"text","CANDIDATE","font","SansSerif bold 14");
+    b.at("Text",1020,750,"text","REASON","font","SansSerif bold 14");
+    for(int i=0;i<4;i++) {
+      b.at("Text",60,805+i*55,"text",i==0?"Latest":"Previous "+i,"font","SansSerif plain 14");
+      b.pin("AUDIT_"+i,2,true,400,810+i*55);
+      b.pin("AUDIT_CAND_"+i,2,true,740,810+i*55);
+      b.pin("AUDIT_REASON_"+i,2,true,1080,810+i*55);
+    }
+    b.at("Text",60,1040,"text","Release Submit and wait for READY before the next voter. Change mode only with both clocks LOW.","font","SansSerif plain 14");
+    b.at("Text",60,1200,"text","SERVICE AREA / open terminal_core in the circuit tree for internal logic","font","SansSerif bold 16");
+    b.pin("FSM_STATE",3,true,300,1380); b.pin("VOTED_FLAGS",16,true,650,1380);
+    for(int c=0;c<3;c++) for(int bit=0;bit<7;bit++) b.pin("SEG_"+(char)('A'+c)+"_"+bit,1,true,300+c*350,1480+bit*55);
+    Map<String,String> ports=new HashMap<>();
+    for(Component p:core.getNonWires()) if(p.getFactory().getName().equals("Pin")) {String n=p.getAttributeSet().getValue(StdAttr.LABEL);ports.put(n,n);}
+    ports.put("CLK","CLOCK_OUT"); ports.put("SUBMIT","SUBMIT_OUT");
+    b.addSubcircuit(core,1600,1450,ports);
+    Circuit controls=buildPanelControls();
+    b.addSubcircuit(controls,1100,1950,Map.of("AUTO_MODE","AUTO_MODE","AUTO_CLOCK","AUTO_CLOCK","MANUAL_CLOCK","CLK","SUBMIT_TEST","SUBMIT","SUBMIT_BUTTON","SUBMIT_BUTTON","CLOCK_OUT","CLOCK_OUT","SUBMIT_OUT","SUBMIT_OUT"));
+    // Keep machine-readable pin names while avoiding duplicate visual labels.
+    for(Component p:b.parts) {
+      String type=p.getFactory().getName();
+      if(type.equals("Pin") || type.equals("Tunnel")) set(p.getAttributeSet(),"labelfont","SansSerif plain 1");
+    }
+    b.save();
+  }
   public static void main(String[] args) throws IOException {
     loadFactories();
     FACTORIES.put("Text", com.cburch.logisim.std.base.Text.FACTORY);
@@ -574,6 +620,3 @@ public final class BuildPhase3 {
     System.exit(0);
   }
 }
-
-
-

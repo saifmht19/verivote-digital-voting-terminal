@@ -377,3 +377,7 @@ At the end, provide:
 Regenerate the final operator panel with scripts/generate-final.ps1 -LogisimJar <jar-path>. Open terminal_core in the circuit tree for internal circuitry. The original phase snapshots remain unchanged.
 
 
+
+## Automatic clock and Submit button
+The final panel includes AUTO_MODE (0 manual, 1 automatic), a real oscillator, CAST momentary button, and a manual submit toggle. Use 8 Hz simulator ticks for four complete clock cycles per second. Hold CAST until READY goes off, then release. Keep the manual submit toggle low in automatic mode. Follow [automatic/manual testing](docs/demo-automatic.md). Change clock mode only with both sources low. The final suite now passes 2,600 assertions, including actual oscillator stepping and button press/release state tests.
+

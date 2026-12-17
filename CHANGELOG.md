@@ -40,3 +40,10 @@
 - Added generate-final.ps1 and independent final-panel verification.
 - All suites passed: 113 / 354 / 354 regression / 2555 Phase 3 / 2555 final assertions.
 
+
+## Automatic/manual control and layout cleanup
+- Added selectable oscillator/manual clock routing in panel_controls and a momentary CAST button.
+- Kept manual submit override for stepping demonstrations; documented safe clock switching and 8 Hz ticks.
+- Replaced overlapping panel labels with spaced captions, decimal totals and audit columns; moved service wiring below operator controls.
+- Added automatic-clock/button regressions; final passes 2600 assertions.
+

@@ -691,6 +691,36 @@ public final class VerifyPhase3 {
     }
   }
 
+  private static void testPanelControls() {
+    if(!pins.containsKey("AUTO_MODE")) return;
+    Component button=null, oscillator=null;
+    for(Component c:state.getCircuit().getNonWires()) {
+      if(c.getFactory().getName().equals("Button")) button=c;
+      if(c.getFactory().getName().equals("Clock")) oscillator=c;
+    }
+    check(button!=null && oscillator!=null,"Panel requires button and real oscillator");
+    reset(); set("ID",0);set("CANDIDATE",0);
+    // Automatic oscillator must not advance manual mode.
+    for(int t=1;t<=12;t++){com.cburch.logisim.std.wiring.Clock.tick(state,t,oscillator);state.getPropagator().propagate();}
+    expect("FSM_STATE",0);
+    set("AUTO_MODE",1);
+    state.getInstanceState(button).setData(new com.cburch.logisim.instance.InstanceDataSingleton(Value.TRUE));
+    state.markComponentAsDirty(button);state.getPropagator().propagate();
+    // A held button must produce exactly one vote despite many oscillator edges.
+    for(int t=13;t<=44;t++){com.cburch.logisim.std.wiring.Clock.tick(state,t,oscillator);state.getPropagator().propagate();}
+    expectCounts(1,0,0);expect("READY",1);expectAudit(0,1,0,0);
+    state.getInstanceState(button).setData(new com.cburch.logisim.instance.InstanceDataSingleton(Value.FALSE));
+    state.markComponentAsDirty(button);state.getPropagator().propagate();
+    for(int t=45;t<=48;t++){com.cburch.logisim.std.wiring.Clock.tick(state,t,oscillator);state.getPropagator().propagate();}
+    set("ID",1);set("CANDIDATE",1);
+    state.getInstanceState(button).setData(new com.cburch.logisim.instance.InstanceDataSingleton(Value.TRUE));
+    state.markComponentAsDirty(button);state.getPropagator().propagate();
+    for(int t=49;t<=64;t++){com.cburch.logisim.std.wiring.Clock.tick(state,t,oscillator);state.getPropagator().propagate();}
+    expectCounts(1,1,0);
+    state.getInstanceState(button).setData(new com.cburch.logisim.instance.InstanceDataSingleton(Value.FALSE));
+    state.markComponentAsDirty(button);state.getPropagator().propagate();
+    set("AUTO_MODE",0);reset();
+  }
   public static void main(String[] args) {
     try {
       load(args.length > 0 ? args[0] : "circuits/phase3/verivote.circ");
@@ -707,6 +737,7 @@ public final class VerifyPhase3 {
       testCounterBoundariesAndDisplays();
       testCounterWrapStandalone();
       testIllegalStateStandalone();
+      testPanelControls();
       System.out.println("PASS: " + checks + " Phase 3/4 assertions against reloaded Logisim-evolution 3.7.2 circuit.");
       System.exit(0);
     } catch (Throwable e) {
