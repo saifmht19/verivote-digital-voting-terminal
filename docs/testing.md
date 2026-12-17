@@ -1,6 +1,50 @@
 # Verification evidence
 
-Date: 2026-12-16. Runtime: OpenJDK 17.0.19; Logisim-evolution 3.7.2.
+Date: 2026-12-17. Engine runtime: Logisim-evolution 3.7.2 (`logisim-evolution-3.7.2-all.jar`) driven by OpenJDK 25.0.4 (JetBrains Runtime bundled with Android Studio) because no JDK was on PATH. Python is not required.
+
+Every suite reloads the saved `.circ` deliverable from disk, checks that all subcircuits exist and have no bus-width incompatibilities, drives the real top-level `Pin` components, advances Logisim's propagation engine, checks for oscillation, and reads actual output values.
+
+## Phase 3 / Phase 4
+
+Command:
+
+```powershell
+./scripts/generate-phase3.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
+./scripts/verify-phase3.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
+```
+
+Result: **PASS: 2,555 Phase 3/4 assertions against reloaded Logisim-evolution 3.7.2 circuit.**
+
+| Case | Result |
+| --- | --- |
+| Six modules present, no bus-width incompatibilities, no oscillation | Passed |
+| Two-bit event encoding + candidate/rejection-reason context for accepted votes A/B/C | Passed |
+| Rejection reasons: unregistered (`01`), already voted (`10`), invalid candidate (`11`) | Passed |
+| Rejection priority and retained submitted candidate tags | Passed |
+| Four-stage shift order and oldest-entry drop after overflow | Passed |
+| Closure event recorded once (`11`, candidate `11`, reason `00`) | Passed |
+| TAMPER latch: SUBMIT+CLOSE, submit while locked, illegal-state trap logic | Passed |
+| LOCKED persists after CLOSE/SUBMIT fall; cleared only by RESET | Passed |
+| Reset clears FSM, counters, voted flags, TAMPER and all audit event/candidate/reason stages | Passed |
+| All 16 IDs × 3 candidates (48 combinations) with flags, counters, audit fields and displays | Passed |
+| Mixed-candidate votes for all 8 registered IDs; duplicate and unregistered replay sweeps | Passed |
+| Candidate code `11` rejected for every registered voter without consuming eligibility | Passed |
+| Closure from every reachable state 0–5, closure priority over submissions | Passed |
+| Reset from every reachable state and from a tampered lock | Passed |
+| Held SUBMIT, changed ID/candidate while busy, repeated clocks after completion | Passed |
+| Simultaneous SUBMIT+CLOSE in VALID; no vote counted, TAMPER latches | Passed |
+| Display digits 0, 1, 2, 3 and 8 checked against actual segment patterns | Passed |
+| Maximum eight valid votes; ninth/duplicate/unregistered attempts rejected | Passed |
+| Standalone `vote_counter` 8-bit boundary: 255→0 wrap, candidate selection, hold, reset | Passed |
+| Manual phase-2 regression suite driven against Phase 3 circuit | Passed (354 assertions) |
+
+Additional Phase 2 backward-compatibility run:
+
+```powershell
+& java '-Djava.util.prefs.PreferencesFactory=verivote.test.InMemoryPreferencesFactory' -cp "build;$jarPath" VerifyPhase2 circuits/phase3/verivote.circ
+```
+
+Result: **PASS: 354 Phase 2 assertions against reloaded Logisim-evolution 3.7.2 circuits.** This confirms the Phase 3 additions preserve the Phase 2 voting interface and behaviour.
 
 ## Phase 2
 
@@ -10,11 +54,11 @@ Command:
 ./scripts/verify-phase2.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ```
 
-Result: **PASS: 354 Phase 2 assertions against reloaded Logisim-evolution 3.7.2 circuits.** The test loads the saved Phase 2 file, checks all six modules for bus-width incompatibilities, then drives the top-level pins through the Logisim propagation engine.
+Result: **PASS: 354 Phase 2 assertions against reloaded Logisim-evolution 3.7.2 circuits.** The Phase 2 saved circuit remains unchanged as the historical milestone; the same test also passes on `circuits/phase3/verivote.circ`.
 
 | Case | Result |
 | --- | --- |
-| All six subcircuits are present and width-compatible | Passed |
+| All six subcircuits present and width-compatible | Passed |
 | Reset and IDLE self-loop | Passed |
 | Registered voter accepted; matching flag and counter set | Passed |
 | Duplicate and unregistered voters rejected | Passed |
@@ -38,7 +82,7 @@ Command:
 
 Result: **PASS: 113 assertions against reloaded circuit in Logisim-evolution 3.7.2.**
 
-The test loads `circuits/phase1/verivote.circ` through Logisim's loader, drives real input pins, advances its propagation engine, and checks real output values. Unknown/error output values fail numeric comparisons. Oscillation and bus-width incompatibilities are also checked. This is circuit simulation evidence, not a reference-model-only result and not a GUI test.
+The test loads `circuits/phase1/verivote.circ` through Logisim's loader, drives real input pins, advances its propagation engine, and checks real output values. Unknown/error output values fail numeric comparisons. Oscillation and bus-width incompatibilities are also checked. This is circuit simulation evidence, not a reference-model-only result.
 
 | Case | Result |
 | --- | --- |
@@ -54,8 +98,9 @@ The test loads `circuits/phase1/verivote.circ` through Logisim's loader, drives 
 | Administrative reset clears counts, flags and status | Passed |
 | All 16 IDs, followed by repeat submissions | Passed |
 | Oscillation and incompatible bus widths | None detected |
-| Manual GUI interaction and layout inspection | Pending |
 
-During verification, duplicate register/output labels caused Logisim to rename a pin on reload. Register labels now have an `R_` prefix; the saved circuit was regenerated and all checks rerun successfully. The test harness also handles Logisim's null result for absence of width errors.
+During verification, duplicate register/output labels caused Logisim to rename a pin on reload. Register labels now have an `R_` prefix; the saved circuit was regenerated and all checks rerun successfully.
 
-Phase 4's comprehensive hardening, fault injection and boundary testing are outside this milestone. See `demo.md` for the pending GUI checklist.
+## Manual / GUI evidence
+
+See `screenshots/` for saved views of the working circuit and `docs/demo-phase3.md` for the manual poke-tool sequence. Automated engine verification and manual GUI observation are reported separately; no assertion in the counts above depends on a human clicking the GUI.
