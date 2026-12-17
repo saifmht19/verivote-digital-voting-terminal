@@ -34,3 +34,9 @@
 - Added generation via native Logisim factories and automated tests of the saved circuit using the real propagation engine.
 - Added reproducible PowerShell scripts and demonstration documentation.
 - Phase 1 engine verification passed; manual GUI acceptance remains pending.
+
+## Operator panel revision
+- Moved final integration circuitry into terminal_core; main now groups voter controls, live totals, status LEDs, audit history and diagnostic signals.
+- Added generate-final.ps1 and independent final-panel verification.
+- All suites passed: 113 / 354 / 354 regression / 2555 Phase 3 / 2555 final assertions.
+

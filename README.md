@@ -4,7 +4,7 @@ An academic digital voting terminal implemented as real Logisim hardware.
 
 ## Current milestone
 
-Phase 4 completes **VeriVote** as a modular digital voting terminal. The final circuit is `circuits/final/verivote.circ` (identical to the saved Phase 3 milestone in `circuits/phase3/verivote.circ`). It implements a registered-voter ROM, voted-flag register, three independent 8-bit candidate counters, a seven-state Moore FSM, seven-segment displays, status LEDs, a four-stage audit log, a TAMPER latch and persistent lock until administrative reset.
+Phase 4 completes **VeriVote** as a modular digital voting terminal. The final circuit is `circuits/final/verivote.circ` (an operator panel wrapping the Phase 3 logic in `terminal_core`). It implements a registered-voter ROM, voted-flag register, three independent 8-bit candidate counters, a seven-state Moore FSM, seven-segment displays, status LEDs, a four-stage audit log, a TAMPER latch and persistent lock until administrative reset.
 
 The audit subsystem keeps the required **two-bit event encoding** (`00` empty, `01` accepted, `10` rejected, `11` poll closure) and adds two-bit candidate and rejection-reason context fields in each of the four shift-register stages. The complete terminal is verified using **Logisim-evolution 3.7.2's actual propagation engine** after reloading the saved files from disk: Phase 1 passes 113 assertions, Phase 2 passes 354 assertions, and the Phase 3/4 comprehensive suite passes **2,580 assertions**. The Phase 2 regression suite also passes all 354 assertions against the Phase 3 circuit.
 
@@ -42,7 +42,7 @@ From PowerShell with Java/Javac on PATH (or after adding a JDK to PATH):
 ./scripts/verify-all.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ```
 
-`verify-phase3.ps1` covers all 16 IDs × 3 candidates, duplicates, unregistered IDs, invalid candidates, closure from every reachable state, reset, held/repeated/simultaneous inputs, display digits, audit shift-register ordering, TAMPER/persistent lock, and the standalone 8-bit counter 255→0 wrap boundary. `verify-all.ps1` runs Phase 1, Phase 2, Phase 2 regression on Phase 3, Phase 3/4, and the final copy check. Verification tests the saved deliverables without regenerating them. Generation uses Logisim's own component factories and file serializer, avoiding invented component attributes or port positions. Build artifacts are ignored by Git. See [verification evidence](docs/testing.md), [Phase 3 architecture](docs/architecture-phase3.md), [circuit block diagrams](docs/block-diagrams.md), [FSM](docs/fsm.md), [limitations](docs/limitations.md) and [viva notes](docs/viva.md).
+`verify-phase3.ps1` covers all 16 IDs × 3 candidates, duplicates, unregistered IDs, invalid candidates, closure from every reachable state, reset, held/repeated/simultaneous inputs, display digits, audit shift-register ordering, TAMPER/persistent lock, and the standalone 8-bit counter 255→0 wrap boundary. `verify-all.ps1` runs Phase 1, Phase 2, Phase 2 regression on Phase 3, Phase 3/4, and the final panel engine suite. Verification tests the saved deliverables without regenerating them. Generation uses Logisim's own component factories and file serializer, avoiding invented component attributes or port positions. Build artifacts are ignored by Git. See [verification evidence](docs/testing.md), [Phase 3 architecture](docs/architecture-phase3.md), [circuit block diagrams](docs/block-diagrams.md), [FSM](docs/fsm.md), [limitations](docs/limitations.md) and [viva notes](docs/viva.md).
 
 ## Files
 
@@ -373,3 +373,7 @@ At the end, provide:
 
 **Wait for my explicit approval before starting Phase 2.**
 </details>
+
+Regenerate the final operator panel with scripts/generate-final.ps1 -LogisimJar <jar-path>. Open terminal_core in the circuit tree for internal circuitry. The original phase snapshots remain unchanged.
+
+

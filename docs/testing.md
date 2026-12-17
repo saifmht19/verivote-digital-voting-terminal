@@ -104,3 +104,7 @@ During verification, duplicate register/output labels caused Logisim to rename a
 ## Manual / GUI evidence
 
 See `screenshots/` for saved views of the working circuit and `docs/demo-phase3.md` for the manual poke-tool sequence. Automated engine verification and manual GUI observation are reported separately; no assertion in the counts above depends on a human clicking the GUI.
+
+## Final panel revision
+The final circuit now has a separate terminal_core subcircuit. It is verified independently using VerifyPhase3 against circuits/final/verivote.circ; byte identity with the historical Phase 3 file is no longer required.
+

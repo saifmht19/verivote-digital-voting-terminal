@@ -26,8 +26,7 @@ try {
     & java '-Djava.util.prefs.PreferencesFactory=verivote.test.InMemoryPreferencesFactory' -cp "build;$jarPath" VerifyPhase3 circuits/final/verivote.circ
     if ($LASTEXITCODE -ne 0) { throw 'Final circuit verification failed' }
 
-    $phase3Hash = (Get-FileHash circuits/phase3/verivote.circ -Algorithm SHA256).Hash
-    $finalHash = (Get-FileHash circuits/final/verivote.circ -Algorithm SHA256).Hash
-    if ($phase3Hash -ne $finalHash) { throw 'circuits/final/verivote.circ does not match circuits/phase3/verivote.circ' }
-    Write-Host 'PASS: all VeriVote suites (Phase 1, Phase 2, Phase 2 regression on Phase 3, Phase 3/4, final copy).'
+    Write-Host 'PASS: all VeriVote suites (Phase 1, Phase 2, Phase 2 regression on Phase 3, Phase 3/4, final panel).'
 } finally { Pop-Location }
+
+

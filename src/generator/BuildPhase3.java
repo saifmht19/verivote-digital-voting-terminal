@@ -70,6 +70,7 @@ public final class BuildPhase3 {
       ComponentFactory factory = FACTORIES.get(type);
       if (factory == null) throw new IllegalArgumentException("Unknown Logisim component: " + type);
       AttributeSet set = factory.createAttributeSet();
+      if(factory == com.cburch.logisim.std.base.Text.FACTORY) set(set, com.cburch.logisim.std.base.Text.ATTR_HALIGN.getName(), "left");
       for (int i = 0; i < attributes.length; i += 2) set(set, attributes[i], attributes[i + 1]);
       Component part = factory.createComponent(Location.create(x, y), set);
       parts.add(part);
@@ -163,6 +164,7 @@ public final class BuildPhase3 {
       if (fanout != widths.length) throw new IllegalArgumentException("Splitter branch count mismatch");
       ComponentFactory factory = FACTORIES.get("Splitter");
       AttributeSet set = factory.createAttributeSet();
+      if(factory == com.cburch.logisim.std.base.Text.FACTORY) set(set, com.cburch.logisim.std.base.Text.ATTR_HALIGN.getName(), "left");
       set(set, "incoming", Integer.toString(incoming));
       set(set, "fanout", Integer.toString(fanout));
       Component part = factory.createComponent(Location.create(x, y), set);
@@ -523,14 +525,48 @@ public final class BuildPhase3 {
     return c;
   }
 
+  private static void buildPanel(Circuit core) {
+    core.setName("terminal_core");
+    Circuit panel = addCircuit("main");
+    FILE.setMainCircuit(panel);
+    Builder b = new Builder(panel);
+    b.at("Text",60,40,"text","VERIVOTE | DIGITAL VOTING TERMINAL","font","SansSerif bold 24");
+    b.at("Text",60,90,"text","IDs 0-7 registered | Candidate A: 00  B: 01  C: 10","font","SansSerif plain 16");
+    b.at("Text",60,130,"text","RESET, select voter, raise SUBMIT, pulse CLK five times. Lower SUBMIT and pulse once to rearm.","font","SansSerif plain 14");
+    Map<String,String> ports = new HashMap<>();
+    for(Component p:core.getNonWires()) if(p.getFactory().getName().equals("Pin")) {
+      String name=p.getAttributeSet().getValue(StdAttr.LABEL); ports.put(name,name);
+    }
+    String[] inputs={"ID","CANDIDATE","CLK","SUBMIT","CLOSE","RESET"};
+    b.at("Text",60,200,"text","VOTER CONTROLS","font","SansSerif bold 18");
+    for(int i=0;i<6;i++) b.pin(inputs[i],i==0?4:i==1?2:1,false,180,260+i*60);
+    b.at("Text",430,200,"text","LIVE TOTALS","font","SansSerif bold 18");
+    for(int i=0;i<3;i++) b.pin("COUNT_"+(char)('A'+i),8,true,650,260+i*80);
+    b.pin("FSM_STATE",3,true,650,510);
+    b.pin("VOTED_FLAGS",16,true,650,570);
+    b.at("Text",900,200,"text","STATUS","font","SansSerif bold 18");
+    String[] status={"READY","VALID","INVALID","ACCEPT","LOCKED","TAMPER"};
+    for(int i=0;i<6;i++) {b.pin(status[i],1,true,1050,260+i*60); b.led(status[i]+"_LED",status[i],1270,260+i*60);}
+    b.at("Text",60,660,"text","AUDIT HISTORY | 0 = newest","font","SansSerif bold 18");
+    b.at("Text",60,700,"text","Event: 01 accepted / 10 rejected / 11 closed. Reason: 01 unregistered / 10 duplicate / 11 bad candidate.","font","SansSerif plain 14");
+    for(int i=0;i<4;i++) {b.pin("AUDIT_"+i,2,true,220,760+i*60); b.pin("AUDIT_CAND_"+i,2,true,560,760+i*60); b.pin("AUDIT_REASON_"+i,2,true,900,760+i*60);}
+    b.at("Text",60,1020,"text","DISPLAY SERVICE SIGNALS","font","SansSerif bold 18");
+    for(int c=0;c<3;c++) for(int bit=0;bit<7;bit++) b.pin("SEG_"+(char)('A'+c)+"_"+bit,1,true,220+c*340,1080+bit*40);
+    b.at("Text",1120,660,"text","SYSTEM CORE","font","SansSerif bold 18");
+    b.addSubcircuit(core,1350,850,ports);
+    b.save();
+  }
+
   public static void main(String[] args) throws IOException {
     loadFactories();
+    FACTORIES.put("Text", com.cburch.logisim.std.base.Text.FACTORY);
     Circuit voterAuth = buildVoterAuth();
     Circuit voteCounter = buildVoteCounter();
     Circuit controlFsm = buildControlFsm();
     Circuit displayDriver = buildDisplayDriver();
     Circuit auditLog = buildAuditLog();
-    buildMain(voterAuth, voteCounter, controlFsm, displayDriver, auditLog);
+    Circuit core = buildMain(voterAuth, voteCounter, controlFsm, displayDriver, auditLog);
+    if(args.length > 1 && args[1].equals("--panel")) buildPanel(core);
     File destination = new File(args.length == 0 ? "circuits/phase3/verivote.circ" : args[0]);
     destination.getParentFile().mkdirs();
     if (!LOADER.save(FILE, destination)) throw new IOException("Could not save " + destination);
@@ -538,3 +574,6 @@ public final class BuildPhase3 {
     System.exit(0);
   }
 }
+
+
+

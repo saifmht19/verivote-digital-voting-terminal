@@ -44,3 +44,7 @@ Request detection, sampling of `ID`/`CANDIDATE` into `ID_HOLD`/`CANDIDATE_HOLD`,
 ## Tamper-evidence scope
 
 The audit log is a volatile four-entry shift register with visible LEDs. It provides a recent-event record during a live demonstration, but it does **not** independently guarantee protection against deliberate hardware tampering: someone with access to the circuit file or simulator can edit components, registers, ROM contents or the reset pin. TAMPER only detects the defined input-level anomalies above. See `docs/limitations.md`.
+
+## Final operator panel
+The final circuit uses main as an operator panel. terminal_core contains the request registers, wiring, display decoding, audit encoding and existing modules. All original named input and output pins remain available for engine verification. Earlier phase files remain unchanged.
+
