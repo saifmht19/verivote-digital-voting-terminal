@@ -98,7 +98,7 @@ public final class VerifyPhase2 {
 
   public static void main(String[] args) {
     try {
-      var file = new Loader(null).openLogisimFile(new File("circuits/phase2/verivote.circ"));
+      var file = new Loader(null).openLogisimFile(new File(args.length > 0 ? args[0] : "circuits/phase2/verivote.circ"));
       for (String module : new String[]{"main", "voter_auth", "vote_counter", "control_fsm", "display_driver", "audit_log"}) {
         Circuit c = file.getCircuit(module);
         check(c != null, "Missing module: " + module);
