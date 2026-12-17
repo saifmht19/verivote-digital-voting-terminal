@@ -42,7 +42,7 @@ The candidate tag records what was presented. For an unregistered/duplicate reje
 The Java tests load the saved `.circ` files with the real Logisim-evolution 3.7.2 loader, drive the actual top-level `Pin` components, run Logisim's propagation engine, check oscillation and bus-width incompatibilities, and read actual output values. They do not use a Python model as a substitute for hardware simulation.
 
 **What do the assertion counts mean?**
-Phase 1 passes 113 assertions; Phase 2 passes 354; Phase 3/4 comprehensive verification passes 2,555 assertions, plus the Phase 2 regression suite passes 354 assertions against the Phase 3 circuit. Counts include every individual value check (counts, flags, states, display segments, audit event/candidate/reason fields, tamper/lock/reset checks).
+Phase 1 passes 113 assertions; Phase 2 passes 354; Phase 3/4 comprehensive verification passes 2,580 assertions, plus the Phase 2 regression suite passes 354 assertions against the Phase 3 circuit. Counts include every individual value check (counts, flags, states, display segments, audit event/candidate/reason fields, tamper/lock/reset checks).
 
 **What is the difference between engine tests and GUI tests?**
 Engine tests simulate the loaded circuit headlessly through Logisim's propagation engine. GUI screenshots and a manual checklist show the saved circuit opened in the graphical simulator; GUI interaction itself is recorded separately in `docs/testing.md` and should not be confused with automated assertions.

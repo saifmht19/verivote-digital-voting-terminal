@@ -1,6 +1,6 @@
 # Phase 3 architecture: audit context and tamper detection
 
-Phase 3 extends the Phase 2 modular hardware without changing its core voting behaviour. The six subcircuits remain `voter_auth`, `vote_counter`, `control_fsm`, `display_driver`, `audit_log` and `main`.
+Phase 3 extends the Phase 2 modular hardware without changing its core voting behaviour. The six subcircuits remain `voter_auth`, `vote_counter`, `control_fsm`, `display_driver`, `audit_log` and `main`. See [the circuit block diagrams](block-diagrams.md) for the top-level signal flow and module-level diagrams.
 
 ## Audit encoding
 

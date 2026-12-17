@@ -13,7 +13,7 @@ Command:
 ./scripts/verify-phase3.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ```
 
-Result: **PASS: 2,555 Phase 3/4 assertions against reloaded Logisim-evolution 3.7.2 circuit.**
+Result: **PASS: 2,580 Phase 3/4 assertions against reloaded Logisim-evolution 3.7.2 circuit.**
 
 | Case | Result |
 | --- | --- |
@@ -23,7 +23,7 @@ Result: **PASS: 2,555 Phase 3/4 assertions against reloaded Logisim-evolution 3.
 | Rejection priority and retained submitted candidate tags | Passed |
 | Four-stage shift order and oldest-entry drop after overflow | Passed |
 | Closure event recorded once (`11`, candidate `11`, reason `00`) | Passed |
-| TAMPER latch: SUBMIT+CLOSE, submit while locked, illegal-state trap logic | Passed |
+| TAMPER latch: SUBMIT+CLOSE, submit while locked, directly forced illegal FSM encoding 7 | Passed |
 | LOCKED persists after CLOSE/SUBMIT fall; cleared only by RESET | Passed |
 | Reset clears FSM, counters, voted flags, TAMPER and all audit event/candidate/reason stages | Passed |
 | All 16 IDs × 3 candidates (48 combinations) with flags, counters, audit fields and displays | Passed |

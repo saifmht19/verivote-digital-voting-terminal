@@ -9,8 +9,8 @@
 - Added top-level outputs `TAMPER`, `AUDIT_CAND_0..3` and `AUDIT_REASON_0..3`, plus physical status and audit-event LED components in `main`.
 - Added `BuildPhase3.java`, `generate-phase3.ps1`, `VerifyPhase3.java`, `verify-phase3.ps1`, and `verify-all.ps1`.
 - Final circuit saved as `circuits/final/verivote.circ` (byte-identical to `circuits/phase3/verivote.circ`).
-- Comprehensive Phase 3/4 verification covers all 16 IDs x 3 candidates, duplicate/unregistered/invalid-candidate rejections, audit shift ordering, TAMPER/persistent lock, closure from every reachable state, reset, repeated/held/simultaneous inputs, display digits, and standalone 8-bit counter wrap (2,555 assertions). Phase 2 regression suite also passes 354 assertions on the Phase 3 circuit.
-- Added Phase 3 architecture, FSM, demo, limitations, verification evidence and viva documentation, and GUI screenshots.
+- Comprehensive Phase 3/4 verification covers all 16 IDs x 3 candidates, duplicate/unregistered/invalid-candidate rejections, audit shift ordering, TAMPER/persistent lock, closure from every reachable state, reset, repeated/held/simultaneous inputs, display digits, directly forced illegal FSM state 7, and standalone 8-bit counter wrap (2,580 assertions). Phase 2 regression suite also passes 354 assertions on the Phase 3 circuit.
+- Added Phase 3 architecture, block diagrams, FSM, demo, limitations, verification evidence and viva documentation, and GUI screenshots.
 - Updated `VerifyPhase2.java` to accept an optional circuit path so the Phase 2 regression suite can run against the Phase 3 circuit.
 
 ## Phase 2 - 2026-12-16

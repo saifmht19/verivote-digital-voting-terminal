@@ -617,6 +617,80 @@ public final class VerifyPhase3 {
     }
   }
 
+  // Step 3b: directly force the control_fsm state register to illegal encoding 7.
+  private static void testIllegalStateStandalone() throws Exception {
+    var file = new Loader(null).openLogisimFile(new File(circuitPath));
+    Circuit fsm = file.getCircuit("control_fsm");
+    CircuitState mainState = state;
+    Map<String, Component> mainPins = new HashMap<>(pins);
+    state = new Project(file).getCircuitState(fsm);
+    pins.clear();
+    Component stateReg = null;
+    for (Component c : fsm.getNonWires()) {
+      if (c.getFactory() instanceof Pin) pins.put(c.getAttributeSet().getValue(StdAttr.LABEL), c);
+      if ("R_STATE".equals(c.getAttributeSet().getValue(StdAttr.LABEL))) stateReg = c;
+    }
+    check(stateReg != null, "Missing R_STATE register in control_fsm");
+    try {
+      for (String input : new String[]{"REQUEST", "ELIGIBLE", "CANDIDATE_VALID", "CLOSE", "CLK", "RESET", "SUBMIT"}) set(input, 0);
+      set("RESET", 1);
+      clock();
+      set("RESET", 0);
+      expect("STATE", 0);
+      expect("READY", 1);
+      expect("TAMPER", 0);
+
+      // Force the state register directly to 111, then evaluate the real next-state/tamper logic.
+      var regState = state.getInstanceState(stateReg);
+      Object data = regState.getData();
+      check(data != null, "State register data was not initialized");
+      var setValue = data.getClass().getMethod("setValue", Value.class);
+      setValue.setAccessible(true);
+      setValue.invoke(data, Value.createKnown(3, 7));
+      state.markComponentAsDirty(stateReg);
+      state.getPropagator().propagate();
+      expect("STATE", 7);
+      expect("READY", 0);
+      expect("TAMPER", 0); // TAMPER is registered, so it latches on the next edge
+
+      clock();
+      expect("STATE", 6); // illegal state 7 recovers only into LOCKED
+      expect("LOCKED", 1);
+      expect("TAMPER", 1);
+      expect("READY", 0);
+      clock();
+      expect("STATE", 6);
+      expect("TAMPER", 1);
+
+      // Reset clears the illegal-state tamper latch and returns to IDLE.
+      set("RESET", 1);
+      clock();
+      set("RESET", 0);
+      expect("STATE", 0);
+      expect("TAMPER", 0);
+      expect("READY", 1);
+
+      // RESET from the forced illegal state 7 clears directly without latching tamper.
+      regState = state.getInstanceState(stateReg);
+      data = regState.getData();
+      setValue.invoke(data, Value.createKnown(3, 7));
+      state.markComponentAsDirty(stateReg);
+      state.getPropagator().propagate();
+      expect("STATE", 7);
+      set("RESET", 1);
+      clock();
+      set("RESET", 0);
+      expect("STATE", 0);
+      expect("TAMPER", 0);
+      expect("READY", 1);
+    } finally {
+      state = mainState;
+      pins.clear();
+      pins.putAll(mainPins);
+      reset();
+    }
+  }
+
   public static void main(String[] args) {
     try {
       load(args.length > 0 ? args[0] : "circuits/phase3/verivote.circ");
@@ -632,6 +706,7 @@ public final class VerifyPhase3 {
       testRepeatedAndSimultaneousInputs();
       testCounterBoundariesAndDisplays();
       testCounterWrapStandalone();
+      testIllegalStateStandalone();
       System.out.println("PASS: " + checks + " Phase 3/4 assertions against reloaded Logisim-evolution 3.7.2 circuit.");
       System.exit(0);
     } catch (Throwable e) {
