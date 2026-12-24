@@ -105,10 +105,22 @@ During verification, duplicate register/output labels caused Logisim to rename a
 
 See `screenshots/` for saved views of the working circuit and `docs/demo-phase3.md` for the manual poke-tool sequence. Automated engine verification and manual GUI observation are reported separately; no assertion in the counts above depends on a human clicking the GUI.
 
-## Final panel revision
-The final circuit now has a separate terminal_core subcircuit. It is verified independently using VerifyPhase3 against circuits/final/verivote.circ; byte identity with the historical Phase 3 file is no longer required.
+## Final panel and RBAC revision
+
+The final circuit contains a separate `terminal_core`, `role_access`, `user_screen`, and `admin_screen`. The final-panel suite reloads `circuits/final/verivote.circ` and passes **2,611 assertions**. It covers user/admin mode switching, accepted and rejected admin PIN attempts, screen visibility, blocked user close/reset requests, permitted admin close/reset, normal vote/audit paths, and automatic/manual panel controls. The Phase 3 core retains its separate comprehensive **2,580-assertion** suite; the final role-gated circuit is not treated as byte-identical to the Phase 3 milestone.
+
+| Final-panel case | Result |
+| --- | --- |
+| User role enables `user_screen`, hides `admin_screen`, and permits voting | Passed |
+| Correct PIN `1010` activates admin role; logout returns to user role | Passed |
+| Incorrect PIN leaves admin actions disabled and raises `LOGIN_DENIED` | Passed |
+| `CLOSE` and `RESET` gates are inactive in user role and active in admin role | Passed |
+| Admin close locks the poll; admin reset clears the lock | Passed |
+| Final user vote, duplicate/unregistered/invalid-candidate and count/display paths | Passed |
+| Automatic clock and held submit produce one vote; manual mode isolates the oscillator | Passed |
 
 
 ## Automatic panel controls
-All suites passed after adding panel_controls: Phase 1 113, Phase 2 354, Phase 2 regression 354, Phase 3 2580, final 2600. New final-only checks step the real Clock component, set the Button instance's pressed/released state, verify manual isolation, one count for a held press, and a second accepted vote after release. This is engine verification, not a completed GUI click demonstration.
+
+The final-panel tests step the real Clock component, set the Button instance's pressed/released state, verify manual isolation, one count for a held press, and a second accepted vote after release. This is engine verification, not a completed GUI click demonstration.
 

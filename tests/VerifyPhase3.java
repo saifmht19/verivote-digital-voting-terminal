@@ -15,6 +15,7 @@ import java.util.Map;
 public final class VerifyPhase3 {
   // Top-level pin names.
   private static final String[] INPUTS = {"ID", "CANDIDATE", "CLK", "RESET", "SUBMIT", "CLOSE"};
+  private static final String[] ROLE_INPUTS = {"ADMIN_PIN", "ADMIN_LOGIN", "ADMIN_LOGOUT", "AUTO_MODE"};
   private static final String[] BASE_OUTPUTS = {
       "COUNT_A", "COUNT_B", "COUNT_C", "READY", "VALID", "INVALID", "LOCKED", "ACCEPT",
       "VOTED_FLAGS", "FSM_STATE", "AUDIT_0", "AUDIT_1", "AUDIT_2", "AUDIT_3",
@@ -70,9 +71,30 @@ public final class VerifyPhase3 {
     set("CLK", 0);
   }
 
+  private static void adminLogin() {
+    if (!pins.containsKey("ADMIN_ROLE")) return;
+    set("ADMIN_PIN", 10);
+    set("ADMIN_LOGIN", 1);
+    clock();
+    set("ADMIN_LOGIN", 0);
+    expect("ADMIN_ROLE", 1);
+    expect("USER_ROLE", 0);
+    expect("LOGIN_DENIED", 0);
+  }
+
+  private static void adminLogout() {
+    if (!pins.containsKey("ADMIN_ROLE")) return;
+    set("ADMIN_LOGOUT", 1);
+    clock();
+    set("ADMIN_LOGOUT", 0);
+    expect("ADMIN_ROLE", 0);
+    expect("USER_ROLE", 1);
+  }
+
   private static void reset() {
     set("SUBMIT", 0);
     set("CLOSE", 0);
+    if (pins.containsKey("ADMIN_ROLE") && get("ADMIN_ROLE") != 1) adminLogin();
     set("RESET", 1);
     clock();
     set("RESET", 0);
@@ -80,6 +102,14 @@ public final class VerifyPhase3 {
     expect("READY", 1);
     expect("LOCKED", 0);
     expect("TAMPER", 0);
+    if (pins.containsKey("ADMIN_ROLE")) {
+      expect("ADMIN_ROLE", 1);
+      adminLogout();
+      expect("USER_SCREEN_VISIBLE", 1);
+      expect("ADMIN_SCREEN_VISIBLE", 0);
+      expect("CLOSE_ALLOWED", 0);
+      expect("RESET_ALLOWED", 0);
+    }
   }
 
   private static void expectCounts(int a, int b, int c) {
@@ -126,6 +156,7 @@ public final class VerifyPhase3 {
   }
 
   private static void closePoll() {
+    if (pins.containsKey("ADMIN_ROLE") && get("ADMIN_ROLE") != 1) adminLogin();
     set("CLOSE", 1);
     clock();
     expect("FSM_STATE", 6);
@@ -133,6 +164,50 @@ public final class VerifyPhase3 {
     expect("READY", 0);
     clock(); // record the closure event on the next edge
     set("CLOSE", 0);
+    adminLogout();
+  }
+
+  private static void testRoleScreens() {
+    if (!pins.containsKey("ADMIN_ROLE")) return;
+    reset();
+    expect("USER_SCREEN_VISIBLE", 1);
+    expect("ADMIN_SCREEN_VISIBLE", 0);
+    expect("USER_ROLE", 1);
+    expect("CLOSE_ALLOWED", 0);
+    expect("RESET_ALLOWED", 0);
+
+    // A user can vote, but cannot close the poll.
+    set("ID", 0); set("CANDIDATE", 0); set("SUBMIT", 0); clock();
+    set("SUBMIT", 1); clock();
+    expect("FSM_STATE", 1);
+    set("CLOSE", 1); clock();
+    expect("LOCKED", 0);
+    set("CLOSE", 0);
+    set("RESET", 1); expect("RESET_ALLOWED", 0); clock();
+    expect("FSM_STATE", 3); // User reset request is blocked while the vote proceeds.
+    set("RESET", 0); set("SUBMIT", 0); reset();
+
+    // Wrong credentials never activate the admin screen.
+    set("ADMIN_PIN", 9); set("ADMIN_LOGIN", 1); clock();
+    expect("ADMIN_ROLE", 0); expect("LOGIN_DENIED", 1);
+    expect("USER_SCREEN_VISIBLE", 1); expect("ADMIN_SCREEN_VISIBLE", 0);
+    expect("CLOSE_ALLOWED", 0); expect("RESET_ALLOWED", 0);
+    set("ADMIN_LOGIN", 0);
+
+    adminLogin();
+    expect("USER_SCREEN_VISIBLE", 0);
+    expect("ADMIN_SCREEN_VISIBLE", 1);
+    expect("CLOSE_ALLOWED", 0); expect("RESET_ALLOWED", 0);
+    set("CLOSE", 1); expect("CLOSE_ALLOWED", 1); clock();
+    expect("LOCKED", 1);
+    set("CLOSE", 0);
+    set("RESET", 1); expect("RESET_ALLOWED", 1); clock();
+    set("RESET", 0); expect("LOCKED", 0);
+    adminLogout();
+    expect("USER_SCREEN_VISIBLE", 1);
+    expect("ADMIN_SCREEN_VISIBLE", 0);
+    expect("CLOSE_ALLOWED", 0); expect("RESET_ALLOWED", 0);
+    reset();
   }
 
   private static void load(String path) throws Exception {
@@ -160,9 +235,20 @@ public final class VerifyPhase3 {
     }
     for (String name : INPUTS) check(pins.containsKey(name), "Missing top-level input pin: " + name);
     for (String name : BASE_OUTPUTS) check(pins.containsKey(name), "Missing top-level output pin: " + name);
+    boolean hasRole = pins.containsKey("ADMIN_ROLE");
+    if (hasRole) {
+      for (String module : new String[]{"role_access", "user_screen", "admin_screen"}) {
+        Circuit roleCircuit = file.getCircuit(module);
+        check(roleCircuit != null, "Missing RBAC module: " + module);
+        if (roleCircuit != null) check(roleCircuit.getWidthIncompatibilityData() == null || roleCircuit.getWidthIncompatibilityData().isEmpty(), "Bus width mismatch in " + module);
+      }
+      for (String name : ROLE_INPUTS) check(pins.containsKey(name), "Missing role input pin: " + name);
+      for (String name : new String[]{"ADMIN_ROLE", "USER_ROLE", "LOGIN_DENIED", "USER_SCREEN_VISIBLE", "ADMIN_SCREEN_VISIBLE", "CLOSE_ALLOWED", "RESET_ALLOWED"}) check(pins.containsKey(name), "Missing role output pin: " + name);
+    }
     for (String candidate : new String[]{"A", "B", "C"}) for (int bit = 0; bit < 7; bit++)
       check(pins.containsKey("SEG_" + candidate + "_" + bit), "Missing seven-segment signal");
     for (String input : INPUTS) set(input, 0);
+    if (hasRole) for (String input : ROLE_INPUTS) set(input, 0);
     reset();
   }
 
@@ -724,6 +810,18 @@ public final class VerifyPhase3 {
   public static void main(String[] args) {
     try {
       load(args.length > 0 ? args[0] : "circuits/phase3/verivote.circ");
+      if (pins.containsKey("ADMIN_ROLE")) {
+        testRoleScreens();
+        testAuditCandidateContext();
+        testRejectionReasons();
+        testAllIdsAllCandidates();
+        testDuplicateAndUnregisteredSweeps();
+        testInvalidCandidateEveryVoter();
+        testCounterBoundariesAndDisplays();
+        testPanelControls();
+        System.out.println("PASS: " + checks + " final-panel and RBAC assertions against reloaded Logisim-evolution 3.7.2 circuit.");
+        System.exit(0);
+      }
       testAuditCandidateContext();
       testRejectionReasons();
       testTamperAndPersistentLock();
@@ -738,6 +836,7 @@ public final class VerifyPhase3 {
       testCounterWrapStandalone();
       testIllegalStateStandalone();
       testPanelControls();
+      testRoleScreens();
       System.out.println("PASS: " + checks + " Phase 3/4 assertions against reloaded Logisim-evolution 3.7.2 circuit.");
       System.exit(0);
     } catch (Throwable e) {

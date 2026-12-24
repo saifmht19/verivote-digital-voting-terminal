@@ -62,6 +62,9 @@ public final class BuildPhase3 {
         case "vote_counter" -> { gridX = 1800; gridY = 1000; columns = 4; stepX = 500; stepY = 350; }
         case "control_fsm" -> { gridX = 1800; gridY = 2200; columns = 4; stepX = 500; stepY = 350; }
         case "audit_log" -> { gridX = 1800; gridY = 800; columns = 4; stepX = 500; stepY = 350; }
+        case "role_access" -> { gridX = 700; gridY = 700; columns = 3; stepX = 600; stepY = 450; }
+        case "user_screen", "admin_screen" -> { gridX = 700; gridY = 650; columns = 2; stepX = 700; stepY = 350; }
+        case "panel_controls" -> { gridX = 700; gridY = 650; columns = 2; stepX = 700; stepY = 350; }
         default -> { gridX = 500; gridY = 300; columns = 4; stepX = 500; stepY = 350; }
       }
     }
@@ -138,12 +141,16 @@ public final class BuildPhase3 {
     }
 
     Component register(String output, String input, String enable, int width) {
+      return register(output, input, enable, width, "CLK", "RESET");
+    }
+
+    Component register(String output, String input, String enable, int width, String clock, String reset) {
       Component part = place("Register", "width", Integer.toString(width), "label", "R_" + output,
           "appearance", "logisim_evolution");
       net(part, 0, output);
       net(part, 1, input);
-      net(part, 2, "CLK");
-      net(part, 3, "RESET");
+      net(part, 2, clock);
+      net(part, 3, reset);
       net(part, 4, enable);
       return part;
     }
@@ -527,6 +534,8 @@ public final class BuildPhase3 {
 
   private static Circuit buildPanelControls() {
     Circuit c=addCircuit("panel_controls"); Builder b=new Builder(c);
+    b.at("Text",60,40,"text","CLOCK AND SUBMIT SELECTOR","font","SansSerif bold 24");
+    b.at("Text",60,85,"text","Choose one clock source; either submit input activates CAST.","font","SansSerif plain 14");
     String[] names={"AUTO_MODE","AUTO_CLOCK","MANUAL_CLOCK","SUBMIT_TEST","SUBMIT_BUTTON"};
     for(int i=0;i<names.length;i++) b.input(names[i],1,i);
     b.output("CLOCK_OUT",1,0); b.output("SUBMIT_OUT",1,1);
@@ -538,20 +547,73 @@ public final class BuildPhase3 {
     b.save(); return c;
   }
 
+  private static Circuit buildRoleAccess() {
+    Circuit c=addCircuit("role_access"); Builder b=new Builder(c);
+    b.at("Text",60,40,"text","ADMIN ROLE ACCESS","font","SansSerif bold 24");
+    b.at("Text",60,85,"text","PIN match, one-edge login, and logout","font","SansSerif plain 14");
+    b.input("ADMIN_PIN",4,0); b.input("LOGIN",1,1); b.input("LOGOUT",1,2); b.input("CLK",1,3);
+    b.output("ADMIN_ROLE",1,0); b.output("USER_ROLE",1,1); b.output("LOGIN_DENIED",1,2);
+    b.at("Text",60,430,"text","ROLE LOGIC","font","SansSerif bold 14");
+    b.constant("ADMIN_KEY",4,10,400,500);
+    b.constant("RESET",1,0,400,1050);
+    b.equal("PIN_VALID","ADMIN_PIN","ADMIN_KEY",4);
+    b.gate("NOT Gate","PIN_INVALID",1,"PIN_VALID");
+    b.gate("AND Gate","LOGIN_DENIED",1,"LOGIN","PIN_INVALID");
+    b.gate("OR Gate","ROLE_ENABLE",1,"LOGIN","LOGOUT");
+    b.gate("AND Gate","ROLE_DATA",1,"LOGIN","PIN_VALID");
+    b.register("ADMIN_ROLE","ROLE_DATA","ROLE_ENABLE",1);
+    b.gate("NOT Gate","USER_ROLE",1,"ADMIN_ROLE");
+    b.save(); return c;
+  }
+
+  private static Circuit buildUserScreen() {
+    Circuit c=addCircuit("user_screen");Builder b=new Builder(c);
+    b.at("Text",60,40,"text","VERIVOTE | VOTER SCREEN","font","SansSerif bold 24");
+    b.at("Text",60,100,"text","Enter your voter ID and choose one candidate.","font","SansSerif plain 16");
+    b.at("Text",60,540,"text","USER ROLE GATE","font","SansSerif bold 14");
+    b.input("ID",4,0);b.input("CANDIDATE",2,1);b.input("CAST",1,2);b.input("USER_ROLE",1,3);
+    b.output("USER_SCREEN_VISIBLE",1,0);b.output("VOTE_ALLOWED",1,1);
+    b.gate("Buffer","USER_SCREEN_VISIBLE",1,"USER_ROLE");
+    b.gate("AND Gate","VOTE_ALLOWED",1,"USER_ROLE","CAST");
+    b.save(); return c;
+  }
+
+  private static Circuit buildAdminScreen() {
+    Circuit c=addCircuit("admin_screen");Builder b=new Builder(c);
+    b.at("Text",60,40,"text","VERIVOTE | ADMIN CONSOLE","font","SansSerif bold 24");
+    b.at("Text",60,100,"text","Only available while the admin role is active.","font","SansSerif plain 16");
+    b.at("Text",60,540,"text","ADMIN ACTION GATES","font","SansSerif bold 14");
+    b.input("ADMIN_ROLE",1,0);b.input("CLOSE_REQUEST",1,1);b.input("RESET_REQUEST",1,2);
+    b.output("ADMIN_SCREEN_VISIBLE",1,0);b.output("CLOSE_ALLOWED",1,1);b.output("RESET_ALLOWED",1,2);
+    b.gate("Buffer","ADMIN_SCREEN_VISIBLE",1,"ADMIN_ROLE");
+    b.gate("AND Gate","CLOSE_ALLOWED",1,"ADMIN_ROLE","CLOSE_REQUEST");
+    b.gate("AND Gate","RESET_ALLOWED",1,"ADMIN_ROLE","RESET_REQUEST");
+    b.save();return c;
+  }
   private static void buildPanel(Circuit core) {
     core.setName("terminal_core");
     Circuit panel=addCircuit("main"); FILE.setMainCircuit(panel);
+    Circuit access=buildRoleAccess(); buildUserScreen(); buildAdminScreen();
     Builder b=new Builder(panel);
     b.at("Text",60,40,"text","VERIVOTE","font","SansSerif bold 28");
     b.at("Text",60,85,"text","DIGITAL VOTING TERMINAL  /  OPERATOR PANEL","font","SansSerif plain 14");
     b.at("Text",60,130,"text","AUTO: enable ticks at 8 Hz, select voter, hold Submit until READY goes off, then release.","font","SansSerif plain 14");
     String[] inputs={"ID","CANDIDATE","CLK","SUBMIT","CLOSE","RESET"};
     String[] captions={"Voter ID (0-7)","Candidate (A=00 B=01 C=10)","Manual clock (0 > 1 > 0)","Submit (hold until accepted)","Close poll","Administrative reset"};
-    b.at("Text",60,200,"text","VOTER CONTROLS","font","SansSerif bold 18");
+    b.at("Text",60,170,"text","ROLE ACCESS  |  demo admin PIN 1010","font","SansSerif bold 14");
+    b.at("Text",60,205,"text","Admin PIN","font","SansSerif plain 12");b.pin("ADMIN_PIN",4,false,350,210);
+    b.at("Text",60,245,"text","Login request","font","SansSerif plain 12");b.pin("ADMIN_LOGIN",1,false,350,250);
+    b.at("Text",60,275,"text","Logout request","font","SansSerif plain 12");b.pin("ADMIN_LOGOUT",1,false,500,280);
+    b.led("ADMIN ROLE","ADMIN_ROLE",650,300);
+    b.led("VOTER ROLE","USER_ROLE",800,300);
+    b.led("BAD PIN","LOGIN_DENIED",950,300);
+    b.led("USER SCREEN","USER_SCREEN_VISIBLE",650,380);
+    b.led("ADMIN SCREEN","ADMIN_SCREEN_VISIBLE",900,380);
+    b.at("Text",60,320,"text","VOTER CONTROLS","font","SansSerif bold 14");
     for(int i=0;i<6;i++) {
-      b.at("Text",60,255+i*55,"text",captions[i],"font","SansSerif plain 14");
-      if(i==3) {Component button=b.at("Button",350,260+i*55,"label","CAST"); b.net(button,0,"SUBMIT_BUTTON");}
-      else b.pin(inputs[i],i==0?4:i==1?2:1,false,350,260+i*55);
+      b.at("Text",60,375+i*55,"text",captions[i],"font","SansSerif plain 14");
+      if(i==3) {Component button=b.at("Button",350,380+i*55,"label","CAST"); b.net(button,0,"SUBMIT_BUTTON");}
+      else b.pin(inputs[i],i==0?4:i==1?2:1,false,350,380+i*55);
     }
     b.at("Text",530,500,"text","Mode: 0 manual / 1 automatic","font","SansSerif plain 14");
     b.pin("AUTO_MODE",1,false,850,500);
@@ -592,8 +654,20 @@ public final class BuildPhase3 {
     for(int c=0;c<3;c++) for(int bit=0;bit<7;bit++) b.pin("SEG_"+(char)('A'+c)+"_"+bit,1,true,300+c*350,1480+bit*55);
     Map<String,String> ports=new HashMap<>();
     for(Component p:core.getNonWires()) if(p.getFactory().getName().equals("Pin")) {String n=p.getAttributeSet().getValue(StdAttr.LABEL);ports.put(n,n);}
-    ports.put("CLK","CLOCK_OUT"); ports.put("SUBMIT","SUBMIT_OUT");
+    ports.put("CLK","CLOCK_OUT"); ports.put("SUBMIT","VOTE_ALLOWED"); ports.put("CLOSE","CLOSE_ALLOWED"); ports.put("RESET","RESET_ALLOWED");
     b.addSubcircuit(core,1600,1450,ports);
+    Circuit users=FILE.getCircuit("user_screen");
+    Circuit admins=FILE.getCircuit("admin_screen");
+    b.pin("USER_SCREEN_VISIBLE",1,true,300,2000);
+    b.pin("ADMIN_SCREEN_VISIBLE",1,true,300,2060);
+    b.pin("ADMIN_ROLE",1,true,300,2120);
+    b.pin("USER_ROLE",1,true,300,2180);
+    b.pin("LOGIN_DENIED",1,true,300,2240);
+    b.pin("CLOSE_ALLOWED",1,true,300,2300);
+    b.pin("RESET_ALLOWED",1,true,300,2360);
+    b.addSubcircuit(users,1100,2150,Map.of("ID","ID","CANDIDATE","CANDIDATE","CAST","SUBMIT_OUT","USER_ROLE","USER_ROLE","USER_SCREEN_VISIBLE","USER_SCREEN_VISIBLE","VOTE_ALLOWED","VOTE_ALLOWED"));
+    b.addSubcircuit(admins,1100,2350,Map.of("ADMIN_ROLE","ADMIN_ROLE","CLOSE_REQUEST","CLOSE","RESET_REQUEST","RESET","ADMIN_SCREEN_VISIBLE","ADMIN_SCREEN_VISIBLE","CLOSE_ALLOWED","CLOSE_ALLOWED","RESET_ALLOWED","RESET_ALLOWED"));
+    b.addSubcircuit(access,1100,2550,Map.of("ADMIN_PIN","ADMIN_PIN","LOGIN","ADMIN_LOGIN","LOGOUT","ADMIN_LOGOUT","CLK","CLOCK_OUT","ADMIN_ROLE","ADMIN_ROLE","USER_ROLE","USER_ROLE","LOGIN_DENIED","LOGIN_DENIED"));
     Circuit controls=buildPanelControls();
     b.addSubcircuit(controls,1100,1950,Map.of("AUTO_MODE","AUTO_MODE","AUTO_CLOCK","AUTO_CLOCK","MANUAL_CLOCK","CLK","SUBMIT_TEST","SUBMIT","SUBMIT_BUTTON","SUBMIT_BUTTON","CLOCK_OUT","CLOCK_OUT","SUBMIT_OUT","SUBMIT_OUT"));
     // Keep machine-readable pin names while avoiding duplicate visual labels.
@@ -616,7 +690,7 @@ public final class BuildPhase3 {
     File destination = new File(args.length == 0 ? "circuits/phase3/verivote.circ" : args[0]);
     destination.getParentFile().mkdirs();
     if (!LOADER.save(FILE, destination)) throw new IOException("Could not save " + destination);
-    System.out.println("Generated " + destination + " with modules: voter_auth, vote_counter, control_fsm, display_driver, audit_log, main.");
+    System.out.println("Generated " + destination + " with modules: voter_auth, vote_counter, control_fsm, display_driver, audit_log, role_access, user_screen, admin_screen, main.");
     System.exit(0);
   }
 }

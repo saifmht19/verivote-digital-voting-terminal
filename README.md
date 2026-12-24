@@ -4,11 +4,11 @@ An academic digital voting terminal implemented as real Logisim hardware.
 
 ## Current milestone
 
-Phase 4 completes **VeriVote** as a modular digital voting terminal. The final circuit is `circuits/final/verivote.circ` (an operator panel wrapping the Phase 3 logic in `terminal_core`). It implements a registered-voter ROM, voted-flag register, three independent 8-bit candidate counters, a seven-state Moore FSM, seven-segment displays, status LEDs, a four-stage audit log, a TAMPER latch and persistent lock until administrative reset.
+Phase 4 completes **VeriVote** as a modular digital voting terminal. The final circuit is `circuits/final/verivote.circ` (an operator panel wrapping the Phase 3 logic in `terminal_core`). It implements a registered-voter ROM, voted-flag register, three independent 8-bit candidate counters, a seven-state Moore FSM, seven-segment displays, status LEDs, a four-stage audit log, a TAMPER latch and persistent lock until administrative reset. The final panel adds role-gated `user_screen` and `admin_screen` circuits: voters can submit only in USER role, while close and reset are enabled only in ADMIN role. The demo admin PIN is `1010` (binary, decimal 10).
 
-The audit subsystem keeps the required **two-bit event encoding** (`00` empty, `01` accepted, `10` rejected, `11` poll closure) and adds two-bit candidate and rejection-reason context fields in each of the four shift-register stages. The complete terminal is verified using **Logisim-evolution 3.7.2's actual propagation engine** after reloading the saved files from disk: Phase 1 passes 113 assertions, Phase 2 passes 354 assertions, and the Phase 3/4 comprehensive suite passes **2,580 assertions**. The Phase 2 regression suite also passes all 354 assertions against the Phase 3 circuit.
+The audit subsystem keeps the required **two-bit event encoding** (`00` empty, `01` accepted, `10` rejected, `11` poll closure) and adds two-bit candidate and rejection-reason context fields in each of the four shift-register stages. The complete terminal is verified using **Logisim-evolution 3.7.2's actual propagation engine** after reloading the saved files from disk: Phase 1 passes 113 assertions, Phase 2 passes 354 assertions, the Phase 3/4 core suite passes **2,580 assertions**, and the final panel suite passes **2,611 assertions**, including RBAC screen switching and permission checks. The Phase 2 regression suite also passes all 354 assertions against the Phase 3 circuit.
 
-The project targets the 3.7.2 generator API; the saved circuits also open in the installed Logisim-evolution 5.0.0 GUI for manual demonstration. Java 17+ and a JDK are required for generation and automated verification. Python is not required. The repository is hosted at [saifmht19/verivote-digital-voting-terminal](https://github.com/saifmht19/verivote-digital-voting-terminal).
+The project targets the installed Logisim-evolution 3.7.2 generator API. Java 17+ and a JDK are required for generation and automated verification. Python is not required. The repository is hosted at [saifmht19/verivote-digital-voting-terminal](https://github.com/saifmht19/verivote-digital-voting-terminal).
 
 ## Open and demonstrate
 
@@ -24,11 +24,17 @@ The launcher defaults to the final circuit; use `-Phase 3`, `-Phase 2` or `-Phas
 - `CANDIDATE`: 00 = A, 01 = B, 10 = C. 11 is rejected with reason 11.
 - `CLK`: manually change 0 → 1 → 0 for one clock pulse.
 - `SUBMIT`: raise before a clock pulse to request a vote. Lower it and pulse once before the next request.
-- `CLOSE`: immediately blocks acceptance; one clock pulse enters LOCKED and the next records the closure event. Normal closure does not set TAMPER.
-- `RESET`: active-high administrative reset. Clears FSM, counters, voted flags, TAMPER and all audit stages.
+- `CLOSE`: ADMIN only. Immediately blocks acceptance; one clock pulse enters LOCKED and the next records the closure event. Normal closure does not set TAMPER.
+- `RESET`: active-high administrative reset. Works only while ADMIN role is active. Clears FSM, counters, voted flags, TAMPER and all audit stages.
 - Outputs: three 8-bit counts, 16 voted flags, FSM_STATE, READY/VALID/INVALID/LOCKED/ACCEPT/TAMPER, four 2-bit audit event entries plus candidate and reason fields (`AUDIT_CAND_0..3`, `AUDIT_REASON_0..3`), and seven segment signals for each candidate. Physical LEDs in `main` mirror status and audit event bits.
 
 The audit encoding is: event `00` empty, `01` accepted, `10` rejected, `11` closure; candidate `00` A, `01` B, `10` C, `11` invalid/none; reason `00` none, `01` unregistered, `10` already voted, `11` invalid candidate. TAMPER latches on `SUBMIT` with `CLOSE`, `SUBMIT` while locked, or illegal FSM state 7, and forces LOCKED until RESET.
+
+## Role-based screens
+
+In `main`, the USER and ADMIN screen indicators are driven by the role register. Enter PIN `1010`, pulse `ADMIN_LOGIN` once, then release it to switch into ADMIN; `ADMIN_LOGOUT` returns to USER. `USER_SCREEN_VISIBLE` and `ADMIN_SCREEN_VISIBLE` show the active page. In USER role, votes can be submitted and `CLOSE`/`RESET` are blocked. In ADMIN role, `CLOSE` and `RESET` are enabled and voting is blocked. For circuit details, open `user_screen`, `admin_screen`, and `role_access` in the project tree. Logisim's project editor lists all circuits; the role logic controls the simulated screen outputs and actions.
+
+See [the RBAC test walkthrough](docs/demo-rbac.md) for exact poke-tool steps and expected indicators.
 
 ## Reproduce
 
@@ -38,6 +44,7 @@ From PowerShell with Java/Javac on PATH (or after adding a JDK to PATH):
 ./scripts/verify.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ./scripts/verify-phase2.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ./scripts/generate-phase3.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
+./scripts/generate-final.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ./scripts/verify-phase3.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ./scripts/verify-all.ps1 -LogisimJar 'C:\path\to\logisim-evolution-3.7.2-all.jar'
 ```
@@ -49,7 +56,7 @@ From PowerShell with Java/Javac on PATH (or after adding a JDK to PATH):
 - `circuits/final/verivote.circ`: final deliverable circuit.
 - `circuits/phase3/verivote.circ`: saved Phase 3 milestone circuit.
 - `circuits/phase2/verivote.circ`, `circuits/phase1/verivote.circ`: earlier milestone circuits.
-- `src/generator/Build.java`, `src/generator/BuildPhase2.java`, `src/generator/BuildPhase3.java`: reproducible hardware generators.
+- `src/generator/Build.java`, `src/generator/BuildPhase2.java`, `src/generator/BuildPhase3.java`: reproducible hardware generators, including role screens in the final panel.
 - `tests/Verify.java`, `tests/VerifyPhase2.java`, `tests/VerifyPhase3.java`: real circuit integration tests.
 - `scripts/`: generation, verification, launcher and all-suite commands.
 - `docs/`: architecture, block diagrams, FSM, demo, test evidence, limitations and viva notes.
@@ -379,5 +386,5 @@ Regenerate the final operator panel with scripts/generate-final.ps1 -LogisimJar 
 
 
 ## Automatic clock and Submit button
-The final panel includes AUTO_MODE (0 manual, 1 automatic), a real oscillator, CAST momentary button, and a manual submit toggle. Use 8 Hz simulator ticks for four complete clock cycles per second. Hold CAST until READY goes off, then release. Keep the manual submit toggle low in automatic mode. Follow [automatic/manual testing](docs/demo-automatic.md). Change clock mode only with both sources low. The final suite now passes 2,600 assertions, including actual oscillator stepping and button press/release state tests.
+The final panel includes AUTO_MODE (0 manual, 1 automatic), a real oscillator, CAST momentary button, and a manual submit toggle. Use 8 Hz simulator ticks for four complete clock cycles per second. Hold CAST until READY goes off, then release. Keep the manual submit toggle low in automatic mode. Follow [automatic/manual testing](docs/demo-automatic.md). Change clock mode only with both sources low. The final suite passes 2,611 assertions, including actual oscillator stepping, button press/release state tests, and RBAC screen permission checks.
 

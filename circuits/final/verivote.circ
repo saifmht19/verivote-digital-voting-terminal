@@ -3821,50 +3821,70 @@
       <a name="halign" val="left"/>
       <a name="text" val="AUTO: enable ticks at 8 Hz, select voter, hold Submit until READY goes off, then release."/>
     </comp>
-    <comp lib="0" loc="(60,200)" name="Text">
-      <a name="font" val="SansSerif bold 18"/>
+    <comp lib="0" loc="(60,170)" name="Text">
+      <a name="font" val="SansSerif bold 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="ROLE ACCESS  |  demo admin PIN 1010"/>
+    </comp>
+    <comp lib="0" loc="(60,205)" name="Text">
+      <a name="font" val="SansSerif plain 12"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Admin PIN"/>
+    </comp>
+    <comp lib="0" loc="(60,245)" name="Text">
+      <a name="font" val="SansSerif plain 12"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Login request"/>
+    </comp>
+    <comp lib="0" loc="(60,275)" name="Text">
+      <a name="font" val="SansSerif plain 12"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Logout request"/>
+    </comp>
+    <comp lib="0" loc="(60,320)" name="Text">
+      <a name="font" val="SansSerif bold 14"/>
       <a name="halign" val="left"/>
       <a name="text" val="VOTER CONTROLS"/>
     </comp>
-    <comp lib="0" loc="(60,255)" name="Text">
+    <comp lib="0" loc="(60,375)" name="Text">
       <a name="font" val="SansSerif plain 14"/>
       <a name="halign" val="left"/>
       <a name="text" val="Voter ID (0-7)"/>
-    </comp>
-    <comp lib="0" loc="(60,310)" name="Text">
-      <a name="font" val="SansSerif plain 14"/>
-      <a name="halign" val="left"/>
-      <a name="text" val="Candidate (A=00 B=01 C=10)"/>
-    </comp>
-    <comp lib="0" loc="(60,365)" name="Text">
-      <a name="font" val="SansSerif plain 14"/>
-      <a name="halign" val="left"/>
-      <a name="text" val="Manual clock (0 &gt; 1 &gt; 0)"/>
     </comp>
     <comp lib="0" loc="(60,40)" name="Text">
       <a name="font" val="SansSerif bold 28"/>
       <a name="halign" val="left"/>
       <a name="text" val="VERIVOTE"/>
     </comp>
-    <comp lib="0" loc="(60,420)" name="Text">
+    <comp lib="0" loc="(60,430)" name="Text">
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Candidate (A=00 B=01 C=10)"/>
+    </comp>
+    <comp lib="0" loc="(60,485)" name="Text">
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Manual clock (0 &gt; 1 &gt; 0)"/>
+    </comp>
+    <comp lib="0" loc="(60,540)" name="Text">
       <a name="font" val="SansSerif plain 14"/>
       <a name="halign" val="left"/>
       <a name="text" val="Submit (hold until accepted)"/>
     </comp>
-    <comp lib="0" loc="(60,475)" name="Text">
+    <comp lib="0" loc="(60,595)" name="Text">
       <a name="font" val="SansSerif plain 14"/>
       <a name="halign" val="left"/>
       <a name="text" val="Close poll"/>
-    </comp>
-    <comp lib="0" loc="(60,530)" name="Text">
-      <a name="font" val="SansSerif plain 14"/>
-      <a name="halign" val="left"/>
-      <a name="text" val="Administrative reset"/>
     </comp>
     <comp lib="0" loc="(60,620)" name="Text">
       <a name="font" val="SansSerif bold 18"/>
       <a name="halign" val="left"/>
       <a name="text" val="RECENT ACTIVITY"/>
+    </comp>
+    <comp lib="0" loc="(60,650)" name="Text">
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Administrative reset"/>
     </comp>
     <comp lib="0" loc="(60,660)" name="Text">
       <a name="font" val="SansSerif plain 14"/>
@@ -4101,6 +4121,38 @@
       <a name="label" val="SUBMIT_OUT"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
+    <comp lib="2" loc="(1180,2150)" name="Tunnel">
+      <a name="label" val="USER_SCREEN_VISIBLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(1180,2170)" name="Tunnel">
+      <a name="label" val="VOTE_ALLOWED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(1180,2350)" name="Tunnel">
+      <a name="label" val="ADMIN_SCREEN_VISIBLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(1180,2370)" name="Tunnel">
+      <a name="label" val="CLOSE_ALLOWED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(1180,2390)" name="Tunnel">
+      <a name="label" val="RESET_ALLOWED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(1180,2550)" name="Tunnel">
+      <a name="label" val="ADMIN_ROLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(1180,2570)" name="Tunnel">
+      <a name="label" val="USER_ROLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(1180,2590)" name="Tunnel">
+      <a name="label" val="LOGIN_DENIED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
     <comp lib="2" loc="(1300,1450)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="ID"/>
@@ -4120,17 +4172,17 @@
     </comp>
     <comp lib="2" loc="(1300,1510)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="RESET"/>
+      <a name="label" val="RESET_ALLOWED"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
     <comp lib="2" loc="(1300,1530)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="SUBMIT_OUT"/>
+      <a name="label" val="VOTE_ALLOWED"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
     <comp lib="2" loc="(1300,1550)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="CLOSE"/>
+      <a name="label" val="CLOSE_ALLOWED"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
     <comp lib="2" loc="(1680,1450)" name="Tunnel">
@@ -4372,6 +4424,41 @@
       <a name="label" val="SEG_A_6"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
+    <comp lib="2" loc="(220,2000)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="USER_SCREEN_VISIBLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(220,2060)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_SCREEN_VISIBLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(220,2120)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_ROLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(220,2180)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="USER_ROLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(220,2240)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="LOGIN_DENIED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(220,2300)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLOSE_ALLOWED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(220,2360)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="RESET_ALLOWED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
     <comp lib="2" loc="(300,1300)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="facing" val="west"/>
@@ -4436,6 +4523,55 @@
       <a name="labelfont" val="SansSerif plain 1"/>
       <a name="output" val="true"/>
     </comp>
+    <comp lib="2" loc="(300,2000)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="USER_SCREEN_VISIBLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(300,2060)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="ADMIN_SCREEN_VISIBLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(300,2120)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="ADMIN_ROLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(300,2180)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="USER_ROLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(300,2240)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="LOGIN_DENIED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(300,2300)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="CLOSE_ALLOWED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(300,2360)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="RESET_ALLOWED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="output" val="true"/>
+    </comp>
     <comp lib="2" loc="(320,810)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="AUDIT_0"/>
@@ -4460,29 +4596,40 @@
       <a name="labelfont" val="SansSerif plain 1"/>
       <a name="width" val="2"/>
     </comp>
-    <comp lib="2" loc="(350,260)" name="Pin">
+    <comp lib="2" loc="(350,210)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="ADMIN_PIN"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(350,250)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="ADMIN_LOGIN"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(350,380)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="label" val="ID"/>
       <a name="labelfont" val="SansSerif plain 1"/>
       <a name="width" val="4"/>
     </comp>
-    <comp lib="2" loc="(350,315)" name="Pin">
+    <comp lib="2" loc="(350,435)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="label" val="CANDIDATE"/>
       <a name="labelfont" val="SansSerif plain 1"/>
       <a name="width" val="2"/>
     </comp>
-    <comp lib="2" loc="(350,370)" name="Pin">
+    <comp lib="2" loc="(350,490)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="label" val="CLK"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
-    <comp lib="2" loc="(350,480)" name="Pin">
+    <comp lib="2" loc="(350,600)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="label" val="CLOSE"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
-    <comp lib="2" loc="(350,535)" name="Pin">
+    <comp lib="2" loc="(350,655)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="label" val="RESET"/>
       <a name="labelfont" val="SansSerif plain 1"/>
@@ -4524,29 +4671,38 @@
       <a name="output" val="true"/>
       <a name="width" val="2"/>
     </comp>
-    <comp lib="2" loc="(430,260)" name="Tunnel">
+    <comp lib="2" loc="(430,210)" name="Tunnel">
+      <a name="label" val="ADMIN_PIN"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(430,250)" name="Tunnel">
+      <a name="label" val="ADMIN_LOGIN"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(430,380)" name="Tunnel">
       <a name="label" val="ID"/>
       <a name="labelfont" val="SansSerif plain 1"/>
       <a name="width" val="4"/>
     </comp>
-    <comp lib="2" loc="(430,315)" name="Tunnel">
+    <comp lib="2" loc="(430,435)" name="Tunnel">
       <a name="label" val="CANDIDATE"/>
       <a name="labelfont" val="SansSerif plain 1"/>
       <a name="width" val="2"/>
     </comp>
-    <comp lib="2" loc="(430,370)" name="Tunnel">
+    <comp lib="2" loc="(430,490)" name="Tunnel">
       <a name="label" val="CLK"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
-    <comp lib="2" loc="(430,425)" name="Tunnel">
+    <comp lib="2" loc="(430,545)" name="Tunnel">
       <a name="label" val="SUBMIT_BUTTON"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
-    <comp lib="2" loc="(430,480)" name="Tunnel">
+    <comp lib="2" loc="(430,600)" name="Tunnel">
       <a name="label" val="CLOSE"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
-    <comp lib="2" loc="(430,535)" name="Tunnel">
+    <comp lib="2" loc="(430,655)" name="Tunnel">
       <a name="label" val="RESET"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
@@ -4556,6 +4712,11 @@
       <a name="label" val="VALID"/>
       <a name="labelfont" val="SansSerif plain 1"/>
       <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(500,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="ADMIN_LOGOUT"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
     <comp lib="2" loc="(560,1300)" name="Tunnel">
       <a name="facing" val="east"/>
@@ -4601,6 +4762,20 @@
     <comp lib="2" loc="(570,1810)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="SEG_B_6"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(570,300)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_ROLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(570,380)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="USER_SCREEN_VISIBLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(580,280)" name="Tunnel">
+      <a name="label" val="ADMIN_LOGOUT"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
     <comp lib="2" loc="(640,1300)" name="Pin">
@@ -4709,6 +4884,11 @@
       <a name="labelfont" val="SansSerif plain 1"/>
       <a name="width" val="8"/>
     </comp>
+    <comp lib="2" loc="(720,300)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="USER_ROLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
     <comp lib="2" loc="(730,1300)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="ACCEPT"/>
@@ -4798,6 +4978,64 @@
       <a name="label" val="SUBMIT_BUTTON"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
+    <comp lib="2" loc="(800,2150)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ID"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(800,2170)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CANDIDATE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="2" loc="(800,2190)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="SUBMIT_OUT"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(800,2210)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="USER_ROLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(800,2350)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_ROLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(800,2370)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLOSE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(800,2390)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="RESET"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(800,2550)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_PIN"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(800,2570)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_LOGIN"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(800,2590)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_LOGOUT"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
+    <comp lib="2" loc="(800,2610)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLOCK_OUT"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
     <comp lib="2" loc="(810,1300)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="facing" val="west"/>
@@ -4805,12 +5043,22 @@
       <a name="labelfont" val="SansSerif plain 1"/>
       <a name="output" val="true"/>
     </comp>
+    <comp lib="2" loc="(820,380)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_SCREEN_VISIBLE"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
     <comp lib="2" loc="(850,500)" name="Pin">
       <a name="appearance" val="classic"/>
       <a name="label" val="AUTO_MODE"/>
       <a name="labelfont" val="SansSerif plain 1"/>
     </comp>
     <comp lib="2" loc="(850,550)" name="Clock"/>
+    <comp lib="2" loc="(870,300)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="LOGIN_DENIED"/>
+      <a name="labelfont" val="SansSerif plain 1"/>
+    </comp>
     <comp lib="2" loc="(900,1300)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="LOCKED"/>
@@ -4881,10 +5129,28 @@
     <comp lib="6" loc="(1220,425)" name="LED"/>
     <comp lib="6" loc="(1220,480)" name="LED"/>
     <comp lib="6" loc="(1220,535)" name="LED"/>
-    <comp lib="6" loc="(350,425)" name="Button">
+    <comp lib="6" loc="(350,545)" name="Button">
       <a name="label" val="CAST"/>
     </comp>
+    <comp lib="6" loc="(650,300)" name="LED">
+      <a name="label" val="ADMIN ROLE"/>
+    </comp>
+    <comp lib="6" loc="(650,380)" name="LED">
+      <a name="label" val="USER SCREEN"/>
+    </comp>
+    <comp lib="6" loc="(800,300)" name="LED">
+      <a name="label" val="VOTER ROLE"/>
+    </comp>
+    <comp lib="6" loc="(900,380)" name="LED">
+      <a name="label" val="ADMIN SCREEN"/>
+    </comp>
+    <comp lib="6" loc="(950,300)" name="LED">
+      <a name="label" val="BAD PIN"/>
+    </comp>
     <comp loc="(1100,1950)" name="panel_controls"/>
+    <comp loc="(1100,2150)" name="user_screen"/>
+    <comp loc="(1100,2350)" name="admin_screen"/>
+    <comp loc="(1100,2550)" name="role_access"/>
     <comp loc="(1600,1450)" name="terminal_core"/>
     <wire from="(1000,810)" to="(1080,810)"/>
     <wire from="(1000,865)" to="(1080,865)"/>
@@ -4893,6 +5159,14 @@
     <wire from="(1070,1300)" to="(1150,1300)"/>
     <wire from="(1100,1950)" to="(1180,1950)"/>
     <wire from="(1100,1970)" to="(1180,1970)"/>
+    <wire from="(1100,2150)" to="(1180,2150)"/>
+    <wire from="(1100,2170)" to="(1180,2170)"/>
+    <wire from="(1100,2350)" to="(1180,2350)"/>
+    <wire from="(1100,2370)" to="(1180,2370)"/>
+    <wire from="(1100,2390)" to="(1180,2390)"/>
+    <wire from="(1100,2550)" to="(1180,2550)"/>
+    <wire from="(1100,2570)" to="(1180,2570)"/>
+    <wire from="(1100,2590)" to="(1180,2590)"/>
     <wire from="(1140,260)" to="(1220,260)"/>
     <wire from="(1140,315)" to="(1220,315)"/>
     <wire from="(1140,370)" to="(1220,370)"/>
@@ -4958,17 +5232,27 @@
     <wire from="(220,1700)" to="(300,1700)"/>
     <wire from="(220,1755)" to="(300,1755)"/>
     <wire from="(220,1810)" to="(300,1810)"/>
+    <wire from="(220,2000)" to="(300,2000)"/>
+    <wire from="(220,2060)" to="(300,2060)"/>
+    <wire from="(220,2120)" to="(300,2120)"/>
+    <wire from="(220,2180)" to="(300,2180)"/>
+    <wire from="(220,2240)" to="(300,2240)"/>
+    <wire from="(220,2300)" to="(300,2300)"/>
+    <wire from="(220,2360)" to="(300,2360)"/>
     <wire from="(320,810)" to="(400,810)"/>
     <wire from="(320,865)" to="(400,865)"/>
     <wire from="(320,920)" to="(400,920)"/>
     <wire from="(320,975)" to="(400,975)"/>
-    <wire from="(350,260)" to="(430,260)"/>
-    <wire from="(350,315)" to="(430,315)"/>
-    <wire from="(350,370)" to="(430,370)"/>
-    <wire from="(350,425)" to="(430,425)"/>
-    <wire from="(350,480)" to="(430,480)"/>
-    <wire from="(350,535)" to="(430,535)"/>
+    <wire from="(350,210)" to="(430,210)"/>
+    <wire from="(350,250)" to="(430,250)"/>
+    <wire from="(350,380)" to="(430,380)"/>
+    <wire from="(350,435)" to="(430,435)"/>
+    <wire from="(350,490)" to="(430,490)"/>
+    <wire from="(350,545)" to="(430,545)"/>
+    <wire from="(350,600)" to="(430,600)"/>
+    <wire from="(350,655)" to="(430,655)"/>
     <wire from="(390,1300)" to="(470,1300)"/>
+    <wire from="(500,280)" to="(580,280)"/>
     <wire from="(560,1300)" to="(640,1300)"/>
     <wire from="(570,1380)" to="(650,1380)"/>
     <wire from="(570,1480)" to="(650,1480)"/>
@@ -4978,6 +5262,8 @@
     <wire from="(570,1700)" to="(650,1700)"/>
     <wire from="(570,1755)" to="(650,1755)"/>
     <wire from="(570,1810)" to="(650,1810)"/>
+    <wire from="(570,300)" to="(650,300)"/>
+    <wire from="(570,380)" to="(650,380)"/>
     <wire from="(660,810)" to="(740,810)"/>
     <wire from="(660,865)" to="(740,865)"/>
     <wire from="(660,920)" to="(740,920)"/>
@@ -4985,14 +5271,28 @@
     <wire from="(700,260)" to="(780,260)"/>
     <wire from="(700,350)" to="(780,350)"/>
     <wire from="(700,440)" to="(780,440)"/>
+    <wire from="(720,300)" to="(800,300)"/>
     <wire from="(730,1300)" to="(810,1300)"/>
     <wire from="(800,1950)" to="(880,1950)"/>
     <wire from="(800,1970)" to="(880,1970)"/>
     <wire from="(800,1990)" to="(880,1990)"/>
     <wire from="(800,2010)" to="(880,2010)"/>
     <wire from="(800,2030)" to="(880,2030)"/>
+    <wire from="(800,2150)" to="(880,2150)"/>
+    <wire from="(800,2170)" to="(880,2170)"/>
+    <wire from="(800,2190)" to="(880,2190)"/>
+    <wire from="(800,2210)" to="(880,2210)"/>
+    <wire from="(800,2350)" to="(880,2350)"/>
+    <wire from="(800,2370)" to="(880,2370)"/>
+    <wire from="(800,2390)" to="(880,2390)"/>
+    <wire from="(800,2550)" to="(880,2550)"/>
+    <wire from="(800,2570)" to="(880,2570)"/>
+    <wire from="(800,2590)" to="(880,2590)"/>
+    <wire from="(800,2610)" to="(880,2610)"/>
+    <wire from="(820,380)" to="(900,380)"/>
     <wire from="(850,500)" to="(930,500)"/>
     <wire from="(850,550)" to="(930,550)"/>
+    <wire from="(870,300)" to="(950,300)"/>
     <wire from="(900,1300)" to="(980,1300)"/>
     <wire from="(900,590)" to="(980,590)"/>
     <wire from="(920,1480)" to="(1000,1480)"/>
@@ -5003,18 +5303,461 @@
     <wire from="(920,1755)" to="(1000,1755)"/>
     <wire from="(920,1810)" to="(1000,1810)"/>
   </circuit>
+  <circuit name="role_access">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="role_access"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <comp lib="0" loc="(60,40)" name="Text">
+      <a name="font" val="SansSerif bold 24"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="ADMIN ROLE ACCESS"/>
+    </comp>
+    <comp lib="0" loc="(60,430)" name="Text">
+      <a name="font" val="SansSerif bold 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="ROLE LOGIC"/>
+    </comp>
+    <comp lib="0" loc="(60,85)" name="Text">
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="PIN match, one-edge login, and logout"/>
+    </comp>
+    <comp lib="1" loc="(1300,1150)" name="AND Gate"/>
+    <comp lib="1" loc="(1300,700)" name="NOT Gate"/>
+    <comp lib="1" loc="(1900,700)" name="AND Gate"/>
+    <comp lib="1" loc="(700,1150)" name="OR Gate"/>
+    <comp lib="1" loc="(700,1600)" name="NOT Gate"/>
+    <comp lib="2" loc="(1120,120)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(1120,200)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="USER_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(1120,280)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="LOGIN_DENIED"/>
+    </comp>
+    <comp lib="2" loc="(1170,1130)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="LOGIN"/>
+    </comp>
+    <comp lib="2" loc="(1170,1170)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="PIN_VALID"/>
+    </comp>
+    <comp lib="2" loc="(1190,700)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="PIN_VALID"/>
+    </comp>
+    <comp lib="2" loc="(1200,120)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="ADMIN_ROLE"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(1200,200)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="USER_ROLE"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(1200,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="LOGIN_DENIED"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(1380,1150)" name="Tunnel">
+      <a name="label" val="ROLE_DATA"/>
+    </comp>
+    <comp lib="2" loc="(1380,700)" name="Tunnel">
+      <a name="label" val="PIN_INVALID"/>
+    </comp>
+    <comp lib="2" loc="(1770,680)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="LOGIN"/>
+    </comp>
+    <comp lib="2" loc="(1770,720)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="PIN_INVALID"/>
+    </comp>
+    <comp lib="2" loc="(1820,1180)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ROLE_DATA"/>
+    </comp>
+    <comp lib="2" loc="(1820,1200)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ROLE_ENABLE"/>
+    </comp>
+    <comp lib="2" loc="(1820,1220)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLK"/>
+    </comp>
+    <comp lib="2" loc="(1850,1240)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="RESET"/>
+    </comp>
+    <comp lib="2" loc="(1980,700)" name="Tunnel">
+      <a name="label" val="LOGIN_DENIED"/>
+    </comp>
+    <comp lib="2" loc="(200,120)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="ADMIN_PIN"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(200,200)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="LOGIN"/>
+    </comp>
+    <comp lib="2" loc="(200,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="LOGOUT"/>
+    </comp>
+    <comp lib="2" loc="(200,360)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="CLK"/>
+    </comp>
+    <comp lib="2" loc="(2040,1180)" name="Tunnel">
+      <a name="label" val="ADMIN_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(280,120)" name="Tunnel">
+      <a name="label" val="ADMIN_PIN"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(280,200)" name="Tunnel">
+      <a name="label" val="LOGIN"/>
+    </comp>
+    <comp lib="2" loc="(280,280)" name="Tunnel">
+      <a name="label" val="LOGOUT"/>
+    </comp>
+    <comp lib="2" loc="(280,360)" name="Tunnel">
+      <a name="label" val="CLK"/>
+    </comp>
+    <comp lib="2" loc="(400,1050)" name="Constant">
+      <a name="value" val="0x0"/>
+    </comp>
+    <comp lib="2" loc="(400,500)" name="Constant">
+      <a name="value" val="0xa"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(480,1050)" name="Tunnel">
+      <a name="label" val="RESET"/>
+    </comp>
+    <comp lib="2" loc="(480,500)" name="Tunnel">
+      <a name="label" val="ADMIN_KEY"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(570,1130)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="LOGIN"/>
+    </comp>
+    <comp lib="2" loc="(570,1170)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="LOGOUT"/>
+    </comp>
+    <comp lib="2" loc="(580,690)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_PIN"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(580,710)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_KEY"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(590,1600)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(780,1150)" name="Tunnel">
+      <a name="label" val="ROLE_ENABLE"/>
+    </comp>
+    <comp lib="2" loc="(780,1600)" name="Tunnel">
+      <a name="label" val="USER_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(780,700)" name="Tunnel">
+      <a name="label" val="PIN_VALID"/>
+    </comp>
+    <comp lib="4" loc="(700,700)" name="Comparator">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="5" loc="(1900,1150)" name="Register">
+      <a name="appearance" val="logisim_evolution"/>
+      <a name="label" val="R_ADMIN_ROLE"/>
+      <a name="width" val="1"/>
+    </comp>
+    <wire from="(1120,120)" to="(1200,120)"/>
+    <wire from="(1120,200)" to="(1200,200)"/>
+    <wire from="(1120,280)" to="(1200,280)"/>
+    <wire from="(1170,1130)" to="(1250,1130)"/>
+    <wire from="(1170,1170)" to="(1250,1170)"/>
+    <wire from="(1190,700)" to="(1270,700)"/>
+    <wire from="(1300,1150)" to="(1380,1150)"/>
+    <wire from="(1300,700)" to="(1380,700)"/>
+    <wire from="(1770,680)" to="(1850,680)"/>
+    <wire from="(1770,720)" to="(1850,720)"/>
+    <wire from="(1820,1180)" to="(1900,1180)"/>
+    <wire from="(1820,1200)" to="(1900,1200)"/>
+    <wire from="(1820,1220)" to="(1900,1220)"/>
+    <wire from="(1850,1240)" to="(1930,1240)"/>
+    <wire from="(1900,700)" to="(1980,700)"/>
+    <wire from="(1960,1180)" to="(2040,1180)"/>
+    <wire from="(200,120)" to="(280,120)"/>
+    <wire from="(200,200)" to="(280,200)"/>
+    <wire from="(200,280)" to="(280,280)"/>
+    <wire from="(200,360)" to="(280,360)"/>
+    <wire from="(400,1050)" to="(480,1050)"/>
+    <wire from="(400,500)" to="(480,500)"/>
+    <wire from="(570,1130)" to="(650,1130)"/>
+    <wire from="(570,1170)" to="(650,1170)"/>
+    <wire from="(580,690)" to="(660,690)"/>
+    <wire from="(580,710)" to="(660,710)"/>
+    <wire from="(590,1600)" to="(670,1600)"/>
+    <wire from="(700,1150)" to="(780,1150)"/>
+    <wire from="(700,1600)" to="(780,1600)"/>
+    <wire from="(700,700)" to="(780,700)"/>
+  </circuit>
+  <circuit name="user_screen">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="user_screen"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <comp lib="0" loc="(60,100)" name="Text">
+      <a name="font" val="SansSerif plain 16"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Enter your voter ID and choose one candidate."/>
+    </comp>
+    <comp lib="0" loc="(60,40)" name="Text">
+      <a name="font" val="SansSerif bold 24"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="VERIVOTE | VOTER SCREEN"/>
+    </comp>
+    <comp lib="0" loc="(60,540)" name="Text">
+      <a name="font" val="SansSerif bold 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="USER ROLE GATE"/>
+    </comp>
+    <comp lib="1" loc="(1400,650)" name="AND Gate"/>
+    <comp lib="1" loc="(700,650)" name="Buffer"/>
+    <comp lib="2" loc="(1120,120)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="USER_SCREEN_VISIBLE"/>
+    </comp>
+    <comp lib="2" loc="(1120,200)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="VOTE_ALLOWED"/>
+    </comp>
+    <comp lib="2" loc="(1200,120)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="USER_SCREEN_VISIBLE"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(1200,200)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="VOTE_ALLOWED"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(1270,630)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="USER_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(1270,670)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CAST"/>
+    </comp>
+    <comp lib="2" loc="(1480,650)" name="Tunnel">
+      <a name="label" val="VOTE_ALLOWED"/>
+    </comp>
+    <comp lib="2" loc="(200,120)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="ID"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(200,200)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="CANDIDATE"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="2" loc="(200,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="CAST"/>
+    </comp>
+    <comp lib="2" loc="(200,360)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="USER_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(280,120)" name="Tunnel">
+      <a name="label" val="ID"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="2" loc="(280,200)" name="Tunnel">
+      <a name="label" val="CANDIDATE"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="2" loc="(280,280)" name="Tunnel">
+      <a name="label" val="CAST"/>
+    </comp>
+    <comp lib="2" loc="(280,360)" name="Tunnel">
+      <a name="label" val="USER_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(600,650)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="USER_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(780,650)" name="Tunnel">
+      <a name="label" val="USER_SCREEN_VISIBLE"/>
+    </comp>
+    <wire from="(1120,120)" to="(1200,120)"/>
+    <wire from="(1120,200)" to="(1200,200)"/>
+    <wire from="(1270,630)" to="(1350,630)"/>
+    <wire from="(1270,670)" to="(1350,670)"/>
+    <wire from="(1400,650)" to="(1480,650)"/>
+    <wire from="(200,120)" to="(280,120)"/>
+    <wire from="(200,200)" to="(280,200)"/>
+    <wire from="(200,280)" to="(280,280)"/>
+    <wire from="(200,360)" to="(280,360)"/>
+    <wire from="(600,650)" to="(680,650)"/>
+    <wire from="(700,650)" to="(780,650)"/>
+  </circuit>
+  <circuit name="admin_screen">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="admin_screen"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <comp lib="0" loc="(60,100)" name="Text">
+      <a name="font" val="SansSerif plain 16"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Only available while the admin role is active."/>
+    </comp>
+    <comp lib="0" loc="(60,40)" name="Text">
+      <a name="font" val="SansSerif bold 24"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="VERIVOTE | ADMIN CONSOLE"/>
+    </comp>
+    <comp lib="0" loc="(60,540)" name="Text">
+      <a name="font" val="SansSerif bold 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="ADMIN ACTION GATES"/>
+    </comp>
+    <comp lib="1" loc="(1400,650)" name="AND Gate"/>
+    <comp lib="1" loc="(700,1000)" name="AND Gate"/>
+    <comp lib="1" loc="(700,650)" name="Buffer"/>
+    <comp lib="2" loc="(1120,120)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_SCREEN_VISIBLE"/>
+    </comp>
+    <comp lib="2" loc="(1120,200)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLOSE_ALLOWED"/>
+    </comp>
+    <comp lib="2" loc="(1120,280)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="RESET_ALLOWED"/>
+    </comp>
+    <comp lib="2" loc="(1200,120)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="ADMIN_SCREEN_VISIBLE"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(1200,200)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="CLOSE_ALLOWED"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(1200,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="RESET_ALLOWED"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="2" loc="(1270,630)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(1270,670)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLOSE_REQUEST"/>
+    </comp>
+    <comp lib="2" loc="(1480,650)" name="Tunnel">
+      <a name="label" val="CLOSE_ALLOWED"/>
+    </comp>
+    <comp lib="2" loc="(200,120)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="ADMIN_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(200,200)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="CLOSE_REQUEST"/>
+    </comp>
+    <comp lib="2" loc="(200,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="RESET_REQUEST"/>
+    </comp>
+    <comp lib="2" loc="(280,120)" name="Tunnel">
+      <a name="label" val="ADMIN_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(280,200)" name="Tunnel">
+      <a name="label" val="CLOSE_REQUEST"/>
+    </comp>
+    <comp lib="2" loc="(280,280)" name="Tunnel">
+      <a name="label" val="RESET_REQUEST"/>
+    </comp>
+    <comp lib="2" loc="(570,1020)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="RESET_REQUEST"/>
+    </comp>
+    <comp lib="2" loc="(570,980)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(600,650)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ADMIN_ROLE"/>
+    </comp>
+    <comp lib="2" loc="(780,1000)" name="Tunnel">
+      <a name="label" val="RESET_ALLOWED"/>
+    </comp>
+    <comp lib="2" loc="(780,650)" name="Tunnel">
+      <a name="label" val="ADMIN_SCREEN_VISIBLE"/>
+    </comp>
+    <wire from="(1120,120)" to="(1200,120)"/>
+    <wire from="(1120,200)" to="(1200,200)"/>
+    <wire from="(1120,280)" to="(1200,280)"/>
+    <wire from="(1270,630)" to="(1350,630)"/>
+    <wire from="(1270,670)" to="(1350,670)"/>
+    <wire from="(1400,650)" to="(1480,650)"/>
+    <wire from="(200,120)" to="(280,120)"/>
+    <wire from="(200,200)" to="(280,200)"/>
+    <wire from="(200,280)" to="(280,280)"/>
+    <wire from="(570,1020)" to="(650,1020)"/>
+    <wire from="(570,980)" to="(650,980)"/>
+    <wire from="(600,650)" to="(680,650)"/>
+    <wire from="(700,1000)" to="(780,1000)"/>
+    <wire from="(700,650)" to="(780,650)"/>
+  </circuit>
   <circuit name="panel_controls">
     <a name="appearance" val="logisim_evolution"/>
     <a name="circuit" val="panel_controls"/>
     <a name="circuitnamedboxfixedsize" val="true"/>
-    <comp lib="1" loc="(1000,300)" name="AND Gate"/>
-    <comp lib="1" loc="(1500,300)" name="AND Gate"/>
-    <comp lib="1" loc="(2000,300)" name="OR Gate"/>
-    <comp lib="1" loc="(500,300)" name="NOT Gate"/>
-    <comp lib="1" loc="(500,650)" name="OR Gate"/>
-    <comp lib="2" loc="(1080,300)" name="Tunnel">
-      <a name="label" val="AUTO_SELECTED"/>
+    <comp lib="0" loc="(60,40)" name="Text">
+      <a name="font" val="SansSerif bold 24"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="CLOCK AND SUBMIT SELECTOR"/>
     </comp>
+    <comp lib="0" loc="(60,85)" name="Text">
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Choose one clock source; either submit input activates CAST."/>
+    </comp>
+    <comp lib="1" loc="(1400,1000)" name="OR Gate"/>
+    <comp lib="1" loc="(1400,650)" name="AND Gate"/>
+    <comp lib="1" loc="(700,1000)" name="AND Gate"/>
+    <comp lib="1" loc="(700,1350)" name="OR Gate"/>
+    <comp lib="1" loc="(700,650)" name="NOT Gate"/>
     <comp lib="2" loc="(1120,120)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="CLOCK_OUT"/>
@@ -5035,24 +5778,27 @@
       <a name="label" val="SUBMIT_OUT"/>
       <a name="output" val="true"/>
     </comp>
-    <comp lib="2" loc="(1370,280)" name="Tunnel">
+    <comp lib="2" loc="(1270,1020)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="MANUAL_MODE"/>
-    </comp>
-    <comp lib="2" loc="(1370,320)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="MANUAL_CLOCK"/>
-    </comp>
-    <comp lib="2" loc="(1580,300)" name="Tunnel">
       <a name="label" val="MANUAL_SELECTED"/>
     </comp>
-    <comp lib="2" loc="(1870,280)" name="Tunnel">
+    <comp lib="2" loc="(1270,630)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="AUTO_MODE"/>
+    </comp>
+    <comp lib="2" loc="(1270,670)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="AUTO_CLOCK"/>
+    </comp>
+    <comp lib="2" loc="(1270,980)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="AUTO_SELECTED"/>
     </comp>
-    <comp lib="2" loc="(1870,320)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="MANUAL_SELECTED"/>
+    <comp lib="2" loc="(1480,1000)" name="Tunnel">
+      <a name="label" val="CLOCK_OUT"/>
+    </comp>
+    <comp lib="2" loc="(1480,650)" name="Tunnel">
+      <a name="label" val="AUTO_SELECTED"/>
     </comp>
     <comp lib="2" loc="(200,120)" name="Pin">
       <a name="appearance" val="classic"/>
@@ -5074,9 +5820,6 @@
       <a name="appearance" val="classic"/>
       <a name="label" val="SUBMIT_BUTTON"/>
     </comp>
-    <comp lib="2" loc="(2080,300)" name="Tunnel">
-      <a name="label" val="CLOCK_OUT"/>
-    </comp>
     <comp lib="2" loc="(280,120)" name="Tunnel">
       <a name="label" val="AUTO_MODE"/>
     </comp>
@@ -5092,52 +5835,55 @@
     <comp lib="2" loc="(280,440)" name="Tunnel">
       <a name="label" val="SUBMIT_BUTTON"/>
     </comp>
-    <comp lib="2" loc="(370,630)" name="Tunnel">
+    <comp lib="2" loc="(570,1020)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="MANUAL_CLOCK"/>
+    </comp>
+    <comp lib="2" loc="(570,1330)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="SUBMIT_TEST"/>
     </comp>
-    <comp lib="2" loc="(370,670)" name="Tunnel">
+    <comp lib="2" loc="(570,1370)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="SUBMIT_BUTTON"/>
     </comp>
-    <comp lib="2" loc="(390,300)" name="Tunnel">
+    <comp lib="2" loc="(570,980)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="AUTO_MODE"/>
-    </comp>
-    <comp lib="2" loc="(580,300)" name="Tunnel">
       <a name="label" val="MANUAL_MODE"/>
     </comp>
-    <comp lib="2" loc="(580,650)" name="Tunnel">
-      <a name="label" val="SUBMIT_OUT"/>
-    </comp>
-    <comp lib="2" loc="(870,280)" name="Tunnel">
+    <comp lib="2" loc="(590,650)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="AUTO_MODE"/>
     </comp>
-    <comp lib="2" loc="(870,320)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="AUTO_CLOCK"/>
+    <comp lib="2" loc="(780,1000)" name="Tunnel">
+      <a name="label" val="MANUAL_SELECTED"/>
     </comp>
-    <wire from="(1000,300)" to="(1080,300)"/>
+    <comp lib="2" loc="(780,1350)" name="Tunnel">
+      <a name="label" val="SUBMIT_OUT"/>
+    </comp>
+    <comp lib="2" loc="(780,650)" name="Tunnel">
+      <a name="label" val="MANUAL_MODE"/>
+    </comp>
     <wire from="(1120,120)" to="(1200,120)"/>
     <wire from="(1120,200)" to="(1200,200)"/>
-    <wire from="(1370,280)" to="(1450,280)"/>
-    <wire from="(1370,320)" to="(1450,320)"/>
-    <wire from="(1500,300)" to="(1580,300)"/>
-    <wire from="(1870,280)" to="(1950,280)"/>
-    <wire from="(1870,320)" to="(1950,320)"/>
+    <wire from="(1270,1020)" to="(1350,1020)"/>
+    <wire from="(1270,630)" to="(1350,630)"/>
+    <wire from="(1270,670)" to="(1350,670)"/>
+    <wire from="(1270,980)" to="(1350,980)"/>
+    <wire from="(1400,1000)" to="(1480,1000)"/>
+    <wire from="(1400,650)" to="(1480,650)"/>
     <wire from="(200,120)" to="(280,120)"/>
     <wire from="(200,200)" to="(280,200)"/>
     <wire from="(200,280)" to="(280,280)"/>
     <wire from="(200,360)" to="(280,360)"/>
     <wire from="(200,440)" to="(280,440)"/>
-    <wire from="(2000,300)" to="(2080,300)"/>
-    <wire from="(370,630)" to="(450,630)"/>
-    <wire from="(370,670)" to="(450,670)"/>
-    <wire from="(390,300)" to="(470,300)"/>
-    <wire from="(500,300)" to="(580,300)"/>
-    <wire from="(500,650)" to="(580,650)"/>
-    <wire from="(870,280)" to="(950,280)"/>
-    <wire from="(870,320)" to="(950,320)"/>
+    <wire from="(570,1020)" to="(650,1020)"/>
+    <wire from="(570,1330)" to="(650,1330)"/>
+    <wire from="(570,1370)" to="(650,1370)"/>
+    <wire from="(570,980)" to="(650,980)"/>
+    <wire from="(590,650)" to="(670,650)"/>
+    <wire from="(700,1000)" to="(780,1000)"/>
+    <wire from="(700,1350)" to="(780,1350)"/>
+    <wire from="(700,650)" to="(780,650)"/>
   </circuit>
 </project>

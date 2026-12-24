@@ -1,6 +1,6 @@
 # Phase 3 demonstration (also the final demonstration)
 
-Open `circuits/final/verivote.circ` (or `circuits/phase3/verivote.circ`) in Logisim-evolution and select the `main` circuit. Use the poke tool. Keep `CLK` at 0 while changing inputs; a clock pulse is `CLK 0 -> 1 -> 0`. Multi-bit pins show their binary values. Start by setting `SUBMIT=0`, `CLOSE=0`, `RESET=1`, pulsing `CLK`, then clearing `RESET` (`FSM_STATE=000`, `READY=1`, `LOCKED=0`, `TAMPER=0`, all counters/flags/audit entries 0).
+Open `circuits/final/verivote.circ` (or `circuits/phase3/verivote.circ`) in Logisim-evolution and select the `main` circuit. Use the poke tool. Keep `CLK` at 0 while changing inputs; a clock pulse is `CLK 0 -> 1 -> 0`. Multi-bit pins show their binary values. For the final circuit, first follow the [RBAC walkthrough](demo-rbac.md) to log in as admin, reset the terminal, then log out to enable the voter screen. The Phase 3 circuit has no role gate and can be reset directly. Start the final core demonstration in USER role with `SUBMIT=0`, `CLOSE=0`, `RESET=0` (`FSM_STATE=000`, `READY=1`, `LOCKED=0`, `TAMPER=0`, all counters/flags/audit entries 0).
 
 The LEDs in the `main` schematic mirror the status and audit event signals:
 

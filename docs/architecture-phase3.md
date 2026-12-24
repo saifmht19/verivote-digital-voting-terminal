@@ -48,3 +48,15 @@ The audit log is a volatile four-entry shift register with visible LEDs. It prov
 ## Final operator panel
 The final circuit uses main as an operator panel. terminal_core contains the request registers, wiring, display decoding, audit encoding and existing modules. All original named input and output pins remain available for engine verification. Earlier phase files remain unchanged.
 
+## Role-based screen access
+
+The final panel adds three circuits to the project tree:
+
+- `role_access` compares a four-bit admin PIN against the demo key `1010`, registers ADMIN role on a clock edge, and clears it on logout. A rejected login raises `LOGIN_DENIED` and leaves ADMIN role inactive.
+- `user_screen` asserts `USER_SCREEN_VISIBLE` and permits a vote request only when USER role is active.
+- `admin_screen` asserts `ADMIN_SCREEN_VISIBLE` and permits CLOSE and RESET only when ADMIN role is active.
+
+The final `main` circuit connects both screen gates to the terminal core. The role register defaults to USER after the admin logs out; login and logout each take one rising clock edge. A successful admin login disables vote submission. Logging out enables the voter screen again. `USER_SCREEN_VISIBLE` and `ADMIN_SCREEN_VISIBLE` feed visible indicators in `main` and top-level output pins used by the engine tests.
+
+The project editor still shows every circuit in its tree. This is a Logisim hardware model of separate role-controlled screens and actions, rather than a GUI that conceals circuit pages from an editor. Manual steps are in [the RBAC walkthrough](demo-rbac.md).
+
