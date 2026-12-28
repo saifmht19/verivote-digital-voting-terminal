@@ -44,6 +44,10 @@ public final class BuildPhase3 {
     return circuit;
   }
 
+  private static void autoWidth(Circuit circuit) {
+    circuit.getStaticAttributes().setValue(CircuitAttributes.NAMED_CIRCUIT_BOX_FIXED_SIZE, Boolean.FALSE);
+  }
+
   private static final class Builder {
     final Circuit circuit;
     final List<Component> parts = new ArrayList<>();
@@ -544,7 +548,7 @@ public final class BuildPhase3 {
     b.gate("AND Gate","MANUAL_SELECTED",1,"MANUAL_MODE","MANUAL_CLOCK");
     b.gate("OR Gate","CLOCK_OUT",1,"AUTO_SELECTED","MANUAL_SELECTED");
     b.gate("OR Gate","SUBMIT_OUT",1,"SUBMIT_TEST","SUBMIT_BUTTON");
-    b.save(); return c;
+    autoWidth(c); b.save(); return c;
   }
 
   private static Circuit buildRoleAccess() {
@@ -563,7 +567,7 @@ public final class BuildPhase3 {
     b.gate("AND Gate","ROLE_DATA",1,"LOGIN","PIN_VALID");
     b.register("ADMIN_ROLE","ROLE_DATA","ROLE_ENABLE",1);
     b.gate("NOT Gate","USER_ROLE",1,"ADMIN_ROLE");
-    b.save(); return c;
+    autoWidth(c); b.save(); return c;
   }
 
   private static Circuit buildUserScreen() {
@@ -575,7 +579,7 @@ public final class BuildPhase3 {
     b.output("USER_SCREEN_VISIBLE",1,0);b.output("VOTE_ALLOWED",1,1);
     b.gate("Buffer","USER_SCREEN_VISIBLE",1,"USER_ROLE");
     b.gate("AND Gate","VOTE_ALLOWED",1,"USER_ROLE","CAST");
-    b.save(); return c;
+    autoWidth(c); b.save(); return c;
   }
 
   private static Circuit buildAdminScreen() {
@@ -588,92 +592,189 @@ public final class BuildPhase3 {
     b.gate("Buffer","ADMIN_SCREEN_VISIBLE",1,"ADMIN_ROLE");
     b.gate("AND Gate","CLOSE_ALLOWED",1,"ADMIN_ROLE","CLOSE_REQUEST");
     b.gate("AND Gate","RESET_ALLOWED",1,"ADMIN_ROLE","RESET_REQUEST");
-    b.save();return c;
+    autoWidth(c); b.save();return c;
   }
+  private static void text(Builder b, int x, int y, String value, int size, boolean bold) {
+    b.at("Text", x, y, "text", value, "font", "SansSerif " + (bold ? "bold " : "plain ") + size);
+  }
+
   private static void buildPanel(Circuit core) {
     core.setName("terminal_core");
-    Circuit panel=addCircuit("main"); FILE.setMainCircuit(panel);
-    Circuit access=buildRoleAccess(); buildUserScreen(); buildAdminScreen();
-    Builder b=new Builder(panel);
-    b.at("Text",60,40,"text","VERIVOTE","font","SansSerif bold 28");
-    b.at("Text",60,85,"text","DIGITAL VOTING TERMINAL  /  OPERATOR PANEL","font","SansSerif plain 14");
-    b.at("Text",60,130,"text","AUTO: enable ticks at 8 Hz, select voter, hold Submit until READY goes off, then release.","font","SansSerif plain 14");
-    String[] inputs={"ID","CANDIDATE","CLK","SUBMIT","CLOSE","RESET"};
-    String[] captions={"Voter ID (0-7)","Candidate (A=00 B=01 C=10)","Manual clock (0 > 1 > 0)","Submit (hold until accepted)","Close poll","Administrative reset"};
-    b.at("Text",60,170,"text","ROLE ACCESS  |  demo admin PIN 1010","font","SansSerif bold 14");
-    b.at("Text",60,205,"text","Admin PIN","font","SansSerif plain 12");b.pin("ADMIN_PIN",4,false,350,210);
-    b.at("Text",60,245,"text","Login request","font","SansSerif plain 12");b.pin("ADMIN_LOGIN",1,false,350,250);
-    b.at("Text",60,275,"text","Logout request","font","SansSerif plain 12");b.pin("ADMIN_LOGOUT",1,false,500,280);
-    b.led("ADMIN ROLE","ADMIN_ROLE",650,300);
-    b.led("VOTER ROLE","USER_ROLE",800,300);
-    b.led("BAD PIN","LOGIN_DENIED",950,300);
-    b.led("USER SCREEN","USER_SCREEN_VISIBLE",650,380);
-    b.led("ADMIN SCREEN","ADMIN_SCREEN_VISIBLE",900,380);
-    b.at("Text",60,320,"text","VOTER CONTROLS","font","SansSerif bold 14");
-    for(int i=0;i<6;i++) {
-      b.at("Text",60,375+i*55,"text",captions[i],"font","SansSerif plain 14");
-      if(i==3) {Component button=b.at("Button",350,380+i*55,"label","CAST"); b.net(button,0,"SUBMIT_BUTTON");}
-      else b.pin(inputs[i],i==0?4:i==1?2:1,false,350,380+i*55);
+    autoWidth(core);
+    Circuit panel = addCircuit("main");
+    FILE.setMainCircuit(panel);
+    Circuit access = buildRoleAccess();
+    buildUserScreen();
+    buildAdminScreen();
+    Builder b = new Builder(panel);
+
+    // ---------- Header ----------
+    text(b, 60, 40, "VERIVOTE", 28, true);
+    text(b, 60, 80, "DIGITAL VOTING TERMINAL / OPERATOR PANEL", 14, false);
+    text(b, 60, 118, "AUTO: enable ticks at 8 Hz, select voter, hold Submit until READY goes off, then release.", 14, false);
+
+    // ---------- Role access strip ----------
+    text(b, 60, 165, "ROLE ACCESS  |  demo admin PIN 1010", 14, true);
+    text(b, 60, 221, "Admin PIN", 12, false);
+    b.pin("ADMIN_PIN", 4, false, 230, 215);
+    text(b, 390, 221, "Login request", 12, false);
+    b.pin("ADMIN_LOGIN", 1, false, 560, 215);
+    text(b, 720, 221, "Logout request", 12, false);
+    b.pin("ADMIN_LOGOUT", 1, false, 890, 215);
+
+    String[] roleLabels = {"ADMIN ROLE", "VOTER ROLE", "BAD PIN", "USER SCREEN", "ADMIN SCREEN"};
+    String[] roleSignals = {"ADMIN_ROLE", "USER_ROLE", "LOGIN_DENIED", "USER_SCREEN_VISIBLE", "ADMIN_SCREEN_VISIBLE"};
+    for (int i = 0; i < roleLabels.length; i++) {
+      int x = 60 + i * 270;
+      text(b, x, 292, roleLabels[i], 14, false);
+      b.led("", roleSignals[i], x + 230, 285);
     }
-    b.at("Text",530,500,"text","Mode: 0 manual / 1 automatic","font","SansSerif plain 14");
-    b.pin("AUTO_MODE",1,false,850,500);
-    b.at("Text",530,550,"text","Automatic clock","font","SansSerif plain 14");
-    Component oscillator=b.at("Clock",850,550,"highDuration","1","lowDuration","1");
-    b.net(oscillator,0,"AUTO_CLOCK");
-    b.at("Text",530,590,"text","Manual submit toggle (keep 0 in AUTO)","font","SansSerif plain 14");
-    b.pin("SUBMIT",1,false,900,590);
-    b.at("Text",530,200,"text","CANDIDATE TOTALS","font","SansSerif bold 18");
-    for(int i=0;i<3;i++) {
-      b.at("Text",530,255+i*90,"text","Candidate "+(char)('A'+i),"font","SansSerif bold 18");
-      Component p=b.pin("COUNT_"+(char)('A'+i),8,true,780,260+i*90);
-      set(p.getAttributeSet(),"radix","10unsigned");
+
+    // ---------- Three-column dashboard ----------
+    text(b, 60, 355, "VOTER CONTROLS", 16, true);
+    text(b, 470, 355, "CANDIDATE TOTALS", 16, true);
+    text(b, 920, 355, "SYSTEM STATUS", 16, true);
+
+    String[] inputLabels = {
+        "Voter ID (0-7)", "Candidate (A=00 B=01 C=10)", "Manual clock (0 > 1 > 0)",
+        "Submit (hold CAST)", "Close poll (ADMIN only)", "Administrative reset"};
+    String[] inputNames = {"ID", "CANDIDATE", "CLK", "SUBMIT_BUTTON", "CLOSE", "RESET"};
+    int[] inputWidths = {4, 2, 1, 1, 1, 1};
+    for (int i = 0; i < 6; i++) {
+      int y = 410 + i * 55;
+      text(b, 60, y + 7, inputLabels[i], 14, false);
+      if (i == 3) {
+        Component button = b.at("Button", 330, y, "label", "CAST");
+        b.net(button, 0, "SUBMIT_BUTTON");
+      } else {
+        b.pin(inputNames[i], inputWidths[i], false, 330, y);
+      }
     }
-    b.at("Text",990,200,"text","SYSTEM STATUS","font","SansSerif bold 18");
-    String[] status={"READY","VALID","INVALID","ACCEPT","LOCKED","TAMPER"};
-    for(int i=0;i<6;i++) {
-      b.at("Text",990,255+i*55,"text",status[i],"font","SansSerif plain 14");
-      b.led("",status[i],1220,260+i*55);
-      b.pin(status[i],1,true,300+i*170,1300);
+
+    for (int i = 0; i < 3; i++) {
+      int y = 410 + i * 55;
+      text(b, 470, y + 8, "Candidate " + (char) ('A' + i), 16, true);
+      Component pin = b.pin("COUNT_" + (char) ('A' + i), 8, true, 760, y);
+      set(pin.getAttributeSet(), "radix", "10unsigned");
     }
-    b.at("Text",60,620,"text","RECENT ACTIVITY","font","SansSerif bold 18");
-    b.at("Text",60,660,"text","Newest first. Event: 01 accepted / 10 rejected / 11 closed","font","SansSerif plain 14");
-    b.at("Text",60,695,"text","Reason: 01 unregistered / 10 already voted / 11 invalid candidate","font","SansSerif plain 14");
-    b.at("Text",60,750,"text","ENTRY","font","SansSerif bold 14");
-    b.at("Text",340,750,"text","EVENT","font","SansSerif bold 14");
-    b.at("Text",680,750,"text","CANDIDATE","font","SansSerif bold 14");
-    b.at("Text",1020,750,"text","REASON","font","SansSerif bold 14");
-    for(int i=0;i<4;i++) {
-      b.at("Text",60,805+i*55,"text",i==0?"Latest":"Previous "+i,"font","SansSerif plain 14");
-      b.pin("AUDIT_"+i,2,true,400,810+i*55);
-      b.pin("AUDIT_CAND_"+i,2,true,740,810+i*55);
-      b.pin("AUDIT_REASON_"+i,2,true,1080,810+i*55);
+    text(b, 470, 575, "CLOCK & MODE", 14, true);
+    text(b, 470, 617, "Mode (0=manual, 1=auto)", 14, false);
+    b.pin("AUTO_MODE", 1, false, 760, 610);
+    text(b, 470, 657, "Automatic clock", 14, false);
+    Component oscillator = b.at("Clock", 760, 650, "highDuration", "1", "lowDuration", "1");
+    b.net(oscillator, 0, "AUTO_CLOCK");
+    text(b, 470, 697, "Submit override (0 in AUTO)", 14, false);
+    b.pin("SUBMIT", 1, false, 760, 690);
+
+    String[] status = {"READY", "VALID", "INVALID", "ACCEPT", "LOCKED", "TAMPER"};
+    for (int i = 0; i < status.length; i++) {
+      int y = 410 + i * 55;
+      text(b, 920, y + 7, status[i], 14, false);
+      b.led("", status[i], 1370, y);
     }
-    b.at("Text",60,1040,"text","Release Submit and wait for READY before the next voter. Change mode only with both clocks LOW.","font","SansSerif plain 14");
-    b.at("Text",60,1200,"text","SERVICE AREA / open terminal_core in the circuit tree for internal logic","font","SansSerif bold 16");
-    b.pin("FSM_STATE",3,true,300,1380); b.pin("VOTED_FLAGS",16,true,650,1380);
-    for(int c=0;c<3;c++) for(int bit=0;bit<7;bit++) b.pin("SEG_"+(char)('A'+c)+"_"+bit,1,true,300+c*350,1480+bit*55);
-    Map<String,String> ports=new HashMap<>();
-    for(Component p:core.getNonWires()) if(p.getFactory().getName().equals("Pin")) {String n=p.getAttributeSet().getValue(StdAttr.LABEL);ports.put(n,n);}
-    ports.put("CLK","CLOCK_OUT"); ports.put("SUBMIT","VOTE_ALLOWED"); ports.put("CLOSE","CLOSE_ALLOWED"); ports.put("RESET","RESET_ALLOWED");
-    b.addSubcircuit(core,1600,1450,ports);
-    Circuit users=FILE.getCircuit("user_screen");
-    Circuit admins=FILE.getCircuit("admin_screen");
-    b.pin("USER_SCREEN_VISIBLE",1,true,300,2000);
-    b.pin("ADMIN_SCREEN_VISIBLE",1,true,300,2060);
-    b.pin("ADMIN_ROLE",1,true,300,2120);
-    b.pin("USER_ROLE",1,true,300,2180);
-    b.pin("LOGIN_DENIED",1,true,300,2240);
-    b.pin("CLOSE_ALLOWED",1,true,300,2300);
-    b.pin("RESET_ALLOWED",1,true,300,2360);
-    b.addSubcircuit(users,1100,2150,Map.of("ID","ID","CANDIDATE","CANDIDATE","CAST","SUBMIT_OUT","USER_ROLE","USER_ROLE","USER_SCREEN_VISIBLE","USER_SCREEN_VISIBLE","VOTE_ALLOWED","VOTE_ALLOWED"));
-    b.addSubcircuit(admins,1100,2350,Map.of("ADMIN_ROLE","ADMIN_ROLE","CLOSE_REQUEST","CLOSE","RESET_REQUEST","RESET","ADMIN_SCREEN_VISIBLE","ADMIN_SCREEN_VISIBLE","CLOSE_ALLOWED","CLOSE_ALLOWED","RESET_ALLOWED","RESET_ALLOWED"));
-    b.addSubcircuit(access,1100,2550,Map.of("ADMIN_PIN","ADMIN_PIN","LOGIN","ADMIN_LOGIN","LOGOUT","ADMIN_LOGOUT","CLK","CLOCK_OUT","ADMIN_ROLE","ADMIN_ROLE","USER_ROLE","USER_ROLE","LOGIN_DENIED","LOGIN_DENIED"));
-    Circuit controls=buildPanelControls();
-    b.addSubcircuit(controls,1100,1950,Map.of("AUTO_MODE","AUTO_MODE","AUTO_CLOCK","AUTO_CLOCK","MANUAL_CLOCK","CLK","SUBMIT_TEST","SUBMIT","SUBMIT_BUTTON","SUBMIT_BUTTON","CLOCK_OUT","CLOCK_OUT","SUBMIT_OUT","SUBMIT_OUT"));
+
+    // ---------- Recent activity table ----------
+    text(b, 60, 760, "RECENT ACTIVITY", 18, true);
+    text(b, 60, 794, "Newest first. Event: 01 accepted / 10 rejected / 11 closed", 14, false);
+    text(b, 60, 818, "Rejected reasons: 01 unregistered / 10 already voted / 11 invalid candidate", 14, false);
+
+    text(b, 60, 866, "ENTRY", 14, true);
+    text(b, 340, 866, "EVENT", 14, true);
+    text(b, 640, 866, "CANDIDATE", 14, true);
+    text(b, 940, 866, "REASON", 14, true);
+    for (int i = 0; i < 4; i++) {
+      int y = 910 + i * 50;
+      text(b, 60, y + 7, i == 0 ? "Latest" : "Previous " + i, 14, false);
+      b.pin("AUDIT_" + i, 2, true, 420, y);
+      b.pin("AUDIT_CAND_" + i, 2, true, 720, y);
+      b.pin("AUDIT_REASON_" + i, 2, true, 1020, y);
+    }
+    text(b, 60, 1118, "Release Submit and wait for READY before the next voter. Change mode only with both clocks LOW.", 14, false);
+
+    // ---------- Service area: internal modules ----------
+    text(b, 60, 1200, "SERVICE AREA - verification test points and internal modules", 16, true);
+    text(b, 60, 1228, "Internal modules are wired by named tunnels. Test pins below mirror the operator-panel signals.", 12, false);
+
+    Circuit users = FILE.getCircuit("user_screen");
+    Circuit admins = FILE.getCircuit("admin_screen");
+    Circuit controls = buildPanelControls();
+    text(b, 160, 1270, "panel_controls - clock selector", 12, true);
+    text(b, 610, 1270, "user_screen - voter interface", 12, true);
+    text(b, 160, 1460, "admin_screen - admin actions", 12, true);
+    text(b, 680, 1460, "role_access - admin login", 12, true);
+    b.addSubcircuit(controls, 390, 1290, Map.of(
+        "AUTO_MODE", "AUTO_MODE", "AUTO_CLOCK", "AUTO_CLOCK", "MANUAL_CLOCK", "CLK",
+        "SUBMIT_TEST", "SUBMIT", "SUBMIT_BUTTON", "SUBMIT_BUTTON",
+        "CLOCK_OUT", "CLOCK_OUT", "SUBMIT_OUT", "SUBMIT_OUT"));
+    b.addSubcircuit(users, 880, 1290, Map.of(
+        "ID", "ID", "CANDIDATE", "CANDIDATE", "CAST", "SUBMIT_OUT", "USER_ROLE", "USER_ROLE",
+        "USER_SCREEN_VISIBLE", "USER_SCREEN_VISIBLE", "VOTE_ALLOWED", "VOTE_ALLOWED"));
+    b.addSubcircuit(admins, 470, 1480, Map.of(
+        "ADMIN_ROLE", "ADMIN_ROLE", "CLOSE_REQUEST", "CLOSE", "RESET_REQUEST", "RESET",
+        "ADMIN_SCREEN_VISIBLE", "ADMIN_SCREEN_VISIBLE", "CLOSE_ALLOWED", "CLOSE_ALLOWED",
+        "RESET_ALLOWED", "RESET_ALLOWED"));
+    b.addSubcircuit(access, 900, 1480, Map.of(
+        "ADMIN_PIN", "ADMIN_PIN", "LOGIN", "ADMIN_LOGIN", "LOGOUT", "ADMIN_LOGOUT", "CLK", "CLOCK_OUT",
+        "ADMIN_ROLE", "ADMIN_ROLE", "USER_ROLE", "USER_ROLE", "LOGIN_DENIED", "LOGIN_DENIED"));
+
+    text(b, 1190, 1270, "terminal_core - voting logic", 12, true);
+    Map<String, String> ports = new HashMap<>();
+    for (Component p : core.getNonWires()) {
+      if (p.getFactory().getName().equals("Pin")) {
+        String n = p.getAttributeSet().getValue(StdAttr.LABEL);
+        ports.put(n, n);
+      }
+    }
+    ports.put("CLK", "CLOCK_OUT");
+    ports.put("SUBMIT", "VOTE_ALLOWED");
+    ports.put("CLOSE", "CLOSE_ALLOWED");
+    ports.put("RESET", "RESET_ALLOWED");
+    b.addSubcircuit(core, 1420, 1290, ports);
+
+    // ---------- Service area: test points ----------
+    text(b, 60, 1645, "STATUS OUTPUTS", 14, true);
+    String[] statusOut = {"READY", "VALID", "INVALID", "ACCEPT", "LOCKED", "TAMPER"};
+    for (int i = 0; i < statusOut.length; i++) {
+      int px = 160 + i * 170;
+      text(b, px - 80, 1698, statusOut[i], 12, false);
+      b.pin(statusOut[i], 1, true, px, 1720);
+    }
+
+    text(b, 60, 1785, "REGISTER OUTPUTS", 14, true);
+    text(b, 80, 1838, "FSM_STATE (3-bit state)", 12, false);
+    b.pin("FSM_STATE", 3, true, 160, 1860);
+    text(b, 480, 1838, "VOTED_FLAGS (one bit per voter)", 12, false);
+    b.pin("VOTED_FLAGS", 16, true, 560, 1860);
+
+    text(b, 60, 1935, "SEVEN-SEGMENT SIGNALS (display driver outputs)", 14, true);
+    for (int c = 0; c < 3; c++) {
+      char candidate = (char) ('A' + c);
+      int x0 = 80 + c * 300;
+      text(b, x0, 1972, "CANDIDATE " + candidate + "  (SEG_" + candidate + "_0..6)", 12, true);
+      for (int bit = 0; bit < 7; bit++) {
+        int y = 2010 + bit * 38;
+        text(b, x0, y + 6, "SEG_" + candidate + "_" + bit, 12, false);
+        b.pin("SEG_" + candidate + "_" + bit, 1, true, x0 + 160, y);
+      }
+    }
+
+    text(b, 60, 2305, "ROLE & PERMISSION OUTPUTS", 14, true);
+    String[] roleOutLeft = {"USER_SCREEN_VISIBLE", "ADMIN_SCREEN_VISIBLE", "ADMIN_ROLE", "USER_ROLE"};
+    String[] roleOutRight = {"LOGIN_DENIED", "CLOSE_ALLOWED", "RESET_ALLOWED"};
+    for (int i = 0; i < roleOutLeft.length; i++) {
+      int y = 2345 + i * 40;
+      text(b, 80, y + 6, roleOutLeft[i], 12, false);
+      b.pin(roleOutLeft[i], 1, true, 350, y);
+      if (i < roleOutRight.length) {
+        text(b, 480, y + 6, roleOutRight[i], 12, false);
+        b.pin(roleOutRight[i], 1, true, 730, y);
+      }
+    }
+
     // Keep machine-readable pin names while avoiding duplicate visual labels.
-    for(Component p:b.parts) {
-      String type=p.getFactory().getName();
-      if(type.equals("Pin") || type.equals("Tunnel")) set(p.getAttributeSet(),"labelfont","SansSerif plain 1");
+    for (Component p : b.parts) {
+      String type = p.getFactory().getName();
+      if (type.equals("Pin") || type.equals("Tunnel")) set(p.getAttributeSet(), "labelfont", "SansSerif plain 1");
     }
     b.save();
   }
